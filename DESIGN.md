@@ -8,7 +8,7 @@ This document says how the site looks and behaves, and why. It was written on 28
 - **Default** means Claude chose it while building and Mason hasn't objected. It can change if there's a good reason.
 - **Open** means nobody has decided yet. Ask.
 
-**What wins when things disagree:** Mason, then this document, then the code. The separate design guide and showcase deck are older. They don't include the article pages, the final phone menu or the Safari fixes. The finished prototype, with placeholder words, is kept under the tag `prototype`.
+**What wins when things disagree:** Mason, then this document, then the code. The separate design guide and showcase deck are older. They don't include the article pages, the final phone menu or the Safari fixes. The finished prototype, with placeholder words, is the repository's [first commit](https://github.com/linmason/portfolio/tree/c794bf642862e070a445e45fef760159975978ff).
 
 ---
 

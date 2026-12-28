@@ -12,7 +12,7 @@ The site at <https://linmason.github.io/portfolio/>. Plain files, no installed p
 | Movement and filtering | `assets/js/site.js` |
 | The site's address | `_config.yml` |
 
-[DESIGN.md](DESIGN.md) says why things look and move the way they do. The tag `prototype` is the one-file prototype it all came from.
+[DESIGN.md](DESIGN.md) says why things look and move the way they do. The [first commit](https://github.com/linmason/portfolio/tree/c794bf642862e070a445e45fef760159975978ff) is the one-file prototype it all came from.
 
 ## Add a page
 
