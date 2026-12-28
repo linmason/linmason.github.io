@@ -4,6 +4,7 @@
 
    Needs Node and Playwright. The browser is Chrome's engine, so Safari still has to be checked by hand. */
 const { chromium } = require('playwright');
+const { AsyncLocalStorage } = require('async_hooks');
 const base = (process.argv[2] || 'http://localhost:4000/portfolio/').replace(/\/?$/, '/');
 const desktop = [1440, 860], phone = [390, 760];
 
@@ -21,6 +22,7 @@ const phoneSizes = {
 };
 
 let browser, passed = 0;
+const windows = new AsyncLocalStorage();       // each check's own windows, closed when it ends
 const failed = [];
 const near = (a, b) => [a].flat().length === [b].flat().length && [a].flat().every((v, i) => Math.abs(v - [b].flat()[i]) <= 1.5);
 function check(name, ok, detail = '') {
@@ -30,6 +32,7 @@ const expect = (name, got, want) => check(name, near(got, want), `got ${got}, ex
 
 async function visit(path, [width, height], options = {}) {
   const context = await browser.newContext({ viewport: { width, height }, ...options });
+  windows.getStore().push(context);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   await page.goto(base + path);
@@ -97,6 +100,7 @@ async function phoneSize(name) {
 const behavior = {
   async 'scrolling stops on a tile, with the headings on their rows'() {
     const page = await visit('#work', desktop);
+    if (await page.locator('#work .item').count() < 2) return;                 // no next tile to stop on
     await page.mouse.move(700, 400);
     await page.mouse.wheel(0, 240);
     await settled(page);
@@ -139,8 +143,9 @@ const behavior = {
   },
   async 'Back, the browser\'s Back, Forward and Escape return to the same place'() {
     const page = await visit('#notes', desktop);
-    await settled(page);
-    const tile = page.locator('#notes .item').nth(1), href = await tile.getAttribute('href'), place = await top(page);
+    const tile = page.locator('#notes .item').last(), href = await tile.getAttribute('href');
+    await tile.scrollIntoViewIfNeeded(); await settled(page);
+    const place = await top(page);
     const ways = { Back: () => page.click('.back'), 'browser Back': () => page.goBack(), Escape: () => page.keyboard.press('Escape') };
     for (const [way, leave] of Object.entries(ways)) {
       await tile.click(); await page.waitForSelector('.reading');
@@ -155,24 +160,28 @@ const behavior = {
   async 'an article address opens directly, and so does Back from there'() {
     for (const size of [desktop, phone]) {
       const page = await visit('', size);
-      const href = await page.locator('#notes .item').nth(2).getAttribute('href');
-      const title = await page.locator('#notes .item h3').nth(2).textContent();
+      const href = await page.locator('#notes .item').last().getAttribute('href');
+      const title = await page.locator('#notes .item h3').last().textContent();
       await page.goto(new URL(href, base).href);
       check(`${size}: opens at the article`, await reading(page) && (await page.title()).startsWith(title.trim()), await page.title());
       await page.click('.back'); await closed(page);
-      const tile = await page.locator('#notes .item').nth(2).evaluate(el => el.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop));
-      check(`${size}: Back leads to its tile`, Math.abs(tile) < 1.5 && page.url() === base + '#notes', `${tile}px off, ${page.url()}`);
+      const off = await page.locator('#notes .item').last().evaluate(el => {   // at the top, or as near as the end of the page allows
+        const root = document.documentElement, gap = el.getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop);
+        return Math.min(gap, root.scrollHeight - innerHeight - scrollY);
+      });
+      check(`${size}: Back leads to its tile`, Math.abs(off) < 1.5 && page.url() === base + '#notes', `${off}px off, ${page.url()}`);
     }
   },
   async 'a filter survives opening and closing an article'() {
     const page = await visit('#notes', desktop);
     const shown = () => page.$$eval('#notes .item', els => els.filter(el => el.checkVisibility()).map(el => el.dataset.kind));
-    await page.click('#notes [data-filter="Photography"]'); await settled(page); await page.waitForTimeout(250);
+    const kind = await page.getAttribute('#notes .item', 'data-kind');
+    await page.click(`#notes [data-filter="${kind}"]`); await page.waitForTimeout(250); await settled(page);
     const before = await shown();
     await page.click('#notes .item:visible'); await page.waitForSelector('.reading');
     await page.click('.back'); await closed(page);
     const after = await shown();
-    check(this.name, before.length > 0 && before.every(k => k === 'Photography') && String(before) === String(after), `${before} / ${after}`);
+    check(this.name, before.length > 0 && before.every(k => k === kind) && String(before) === String(after), `${before} / ${after}`);
   },
   async 'the outline shows for keys only'() {
     const page = await visit('#work', desktop);
@@ -256,7 +265,10 @@ async function content() {
     ['content', content],
   ];
   await Promise.all([1, 2, 3, 4].map(async () => {
-    for (let job; (job = jobs.shift());) await job[1]().catch(e => check(job[0], false, e.message.split('\n')[0]));
+    for (let job; (job = jobs.shift());) await windows.run([], async () => {
+      await job[1]().catch(e => check(job[0], false, e.message.split('\n')[0]));
+      await Promise.all(windows.getStore().map(context => context.close()));
+    });
   }));
   await browser.close();
   console.log(`${passed} passed, ${failed.length} failed`);
