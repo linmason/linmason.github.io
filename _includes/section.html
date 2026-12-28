@@ -1,0 +1,18 @@
+{%- comment -%} Work or Notes: the docked heading, its filters and its tiles. {%- endcomment -%}
+{%- assign now = page.collection | default: "mason" -%}
+<section id="{{ include.id }}" style="--c:var(--{{ include.id }})" aria-label="{{ include.name }}">
+    <header class="head">
+      <h2 class="title"><a href="{{ '/' | relative_url }}#{{ include.id }}" aria-current="{% if now == include.id %}true{% else %}false{% endif %}">{{ include.name }}<i class="dot"></i></a></h2>
+      <div class="filters" role="group" aria-label="Filter {{ include.id }}">
+        {%- for filter in include.filters %}
+        <button type="button" data-filter="{% unless forloop.first %}{{ filter | escape }}{% endunless %}" aria-pressed="{{ forloop.first }}">{{ filter }}</button>
+        {%- endfor %}
+      </div>
+    </header>
+    <div class="rows">
+      {%- for entry in include.entries %}
+      {%- if include.id == "work" and forloop.index <= 3 and page.collection == nil %}{% assign soon = true %}{% else %}{% assign soon = false %}{% endif %}
+      {% include tile.html entry=entry soon=soon %}
+      {%- endfor %}
+    </div>
+  </section>

@@ -1,0 +1,5 @@
+{%- comment -%} The small facts. A note starts with its kind and its date. {%- endcomment -%}
+<div class="meta">
+  {%- if include.entry.collection == "notes" %}<span>{{ include.entry.kind }}</span><span>{{ include.entry.date | date: "%-d %b %Y" }}</span>{% endif -%}
+  {%- for fact in include.entry.facts %}<span>{{ fact }}</span>{% endfor -%}
+</div>
