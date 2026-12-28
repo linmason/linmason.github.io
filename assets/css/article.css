@@ -137,6 +137,9 @@
   .full .shot {
     height: calc(var(--row) - var(--gap));
   }
+  .full .shot + .shot {
+    margin-top: var(--gap);
+  }
   .full picture img {
     object-position: 50% 45% !important; /* the wide pictures are framed for this shape */
   }

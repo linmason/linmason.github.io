@@ -1,0 +1,40 @@
+---
+layout: null
+title: Page not found
+permalink: /404.html
+---
+{%- comment -%} GitHub Pages shows this for any address that doesn't exist. It is the landing block with other words. {%- endcomment -%}
+{%- assign start = "/" | relative_url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<main>
+  <section id="mason" style="--c:var(--mason)" aria-label="Page not found">
+    <header class="head">
+      <h1 class="title"><a href="{{ start }}">{{ site.data.home.name | upcase }}<i class="dot"></i></a></h1>
+    </header>
+    <nav class="links" aria-label="Go to">
+      <h2 class="title">Go to</h2>
+      <ul>
+        <li><a href="{{ start }}">Start</a></li>
+        <li><a href="{{ start }}#work">Work</a></li>
+        <li><a href="{{ start }}#notes">Notes</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <div class="statement">
+        <p><span>There is</span> no page at this address</p>
+        <p><span>It may</span> have moved, or the link has a typo</p>
+        <p><span>The start</span> is a good place to look</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

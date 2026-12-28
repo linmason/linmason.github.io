@@ -5,7 +5,7 @@
       <h2 class="title"><a href="{{ '/' | relative_url }}#{{ include.id }}" aria-current="{% if now == include.id %}true{% else %}false{% endif %}">{{ include.name }}<i class="dot"></i></a></h2>
       <div class="filters" role="group" aria-label="Filter {{ include.id }}">
         {%- for filter in include.filters %}
-        <button type="button" data-filter="{% unless forloop.first %}{{ filter | escape }}{% endunless %}" aria-pressed="{{ forloop.first }}">{{ filter }}</button>
+        <button type="button" data-filter="{% unless forloop.first %}{{ filter | escape }}{% endunless %}" aria-pressed="{{ forloop.first }}">{{ filter | escape }}</button>
         {%- endfor %}
       </div>
     </header>
