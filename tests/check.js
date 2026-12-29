@@ -205,7 +205,7 @@ const behavior = {
     });
     check('to an article', states.includes('reading') && !states.includes('turning'), states);
   },
-  async 'Safari finds a solid bar at the top on phones, and none on desktop'() {
+  async 'the area above the top bar is solid in a narrow window, and Safari\'s own on desktop'() {
     // Safari 26 looks at the middle of the top edge for a fixed or sticky element, and takes its color for the area above the page
     const edge = page => page.evaluate(() => {
       for (let el = document.elementFromPoint(innerWidth / 2, 6); el; el = el.parentElement) {
@@ -214,15 +214,26 @@ const behavior = {
       }
       return 'none';
     });
-    const paper = 'fixed rgb(247, 246, 243)';
-    for (const [size, list, article] of [[phone, /^sticky/, paper], [desktop, /^none$/, 'none']]) {
-      const page = await visit('#work', size);
-      await settled(page);
-      check(`${size}: in the list`, list.test(await edge(page)), await edge(page));
-      await page.click('#work .item'); await page.waitForSelector('.reading');
-      check(`${size}: in an article`, await edge(page) === article, await edge(page));
-      await page.evaluate(() => scrollTo(0, 400)); await settled(page);
-      check(`${size}: in an article, scrolled`, await edge(page) === article, await edge(page));
+    const along = async page => {                                              // at every stop down the page, headings on the move included
+      const found = new Set(), end = await page.evaluate(() => {
+        document.documentElement.style.scrollSnapType = 'none';
+        return document.documentElement.scrollHeight - innerHeight;
+      });
+      for (let y = 0; y <= end; y += 45) { await page.evaluate(y => scrollTo(0, y), y); found.add(await edge(page)); }
+      return [...found].join(', ');
+    };
+    for (const [size, wanted] of [[phone, 'fixed rgb(247, 246, 243)'], [[700, 900], 'fixed rgb(247, 246, 243)'], [desktop, 'none']]) {
+      const page = await visit('', size);
+      let got = await along(page);
+      check(`${size}: solid above the list`, got === wanted, got);
+      const article = await page.getAttribute('#work .item', 'href');
+      if (size !== desktop) {
+        await page.click('#menu-button'); await settled(page);
+        check(`${size}: solid above the menu`, await edge(page) === wanted, await edge(page));
+      }
+      await page.goto(new URL(article, base).href);
+      got = await along(page);
+      check(`${size}: solid above an article`, got === wanted, got);
     }
   },
   async 'everything can be read without the script'() {

@@ -153,7 +153,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 Two columns by four rows. Each row is a quarter of the screen.
 
 - **Top bar:** row 1, always visible. Section name at top left, **Menu** at top right, filters on a second line. **The one line** runs full width under it.
-- **Nothing shows above the top bar**, on phones and in a narrow window on a Mac. The space behind Safari's own bar is plain paper (set by Mason).
+- **The bar, and everything above it, is solid** (set by Mason). The rule: if the top bar covers the full width and the content scrolls into it, nothing shows through the bar or above it, behind Safari's own bar included. That is every view in this layout: landing block, tiles, articles and menu.
 - The active filter has a 7px dot in the section's color, 7px behind the word. The section name in the bar has no dot.
 - On the landing block the bar shows MASON LIN, and LinkedIn, GitHub and Email take the filters' place.
 - **Statement:** one line per row, in rows 2, 3 and 4.
@@ -225,7 +225,7 @@ Each of these looks removable. Each fixes something Mason saw in Safari, or a fa
 | Matching `margin-bottom` on `#notes .head` and negative `margin-top` on `#notes .rows` (phone) | The same jitter in the phone bar. The two margins cancel, so nothing else moves. |
 | `.keys` class with `:where(.keys) :focus-visible` | A black box around the tile after clicking Back. |
 | `grid-column: 2/3` on the article, not `2` | The article being 48px too wide while it slides, then snapping narrower. |
-| `.bar` as a real element with its own background, not a `::before` (phone) | The page showing above the top bar in an article. Safari 26 looks for a fixed or sticky element at the middle of the top edge and colors the area above the page to match, and it skips `::before`. Don't show `.bar` on desktop, or Safari's bar turns solid there. |
+| `.bar` and `.edge` as real elements with their own background, not a `::before` (phone) | The page showing above the top bar. Safari 26 colors the area above the page from the fixed or sticky element at the middle of the top edge, and it skips `::before`. The docked headings have no background, so `.edge`, a 12px strip, lies over them. Don't show either on desktop, or Safari's bar turns solid there. |
 | `overflow-x: clip` on the article (phone) | The waiting article widening the screen and throwing the bar out of step. |
 
 If the pull-past-the-end jitter ever returns, the fallback is `overscroll-behavior-y: none`, which turns the bounce off.
@@ -366,7 +366,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 | The keyboard outline runs over the top of the next tile, because each tile includes the 32px gap below it | Mason chose to leave it |
 | Desktop windows shorter than 560px can still jitter when pulled past the end | Accepted, so the last Notes filters stay reachable |
 | On phones 375px wide or less, tiles with long text run up to 24px past three rows | Harmless so far. Check with real text |
-| The `.bar` fix has not been confirmed in Safari | Mason to check on iPhone 16 Pro, where he saw the fault, and on a Mac |
+| The solid area above the bar can only be confirmed in Safari itself | Mason to check the list and an article, on a Mac and on iPhone 16 Pro |
 | Never tested on a real Android phone | To do |
 
 ## 16. Open questions for Mason
