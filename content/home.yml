@@ -12,11 +12,10 @@ statement:
   - { gray: Crafting, black: "calm, structured interactions" }
   - { gray: For, black: the tools people use every day }
 
-# TODO: LinkedIn and Email are placeholders
 links:
-  - { name: LinkedIn, url: "https://www.linkedin.com" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/masonlin-/" }
   - { name: GitHub, url: "https://github.com/linmason" }
-  - { name: Email, url: "mailto:hello@example.com" }
+  - { name: Email, url: "mailto:masondotlin@gmail.com" }
 
 # The first filter shows everything. The others match "kind" in the content files.
 # One or two words each, and four at most, so they fit one line on a phone.

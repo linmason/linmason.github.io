@@ -258,7 +258,6 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 
 - **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are from the prototype.
 - **All the pictures are stand-ins made by Claude.**
-- LinkedIn points to that site's home page, and Email is `hello@example.com`. Both are in `content/home.yml`.
 - The statement is provisional.
 
 Stand-in claims never go into the repository, because its history is public too.
@@ -305,7 +304,7 @@ Without the script, everything can still be read: tiles and Back are ordinary li
 | --- | --- |
 | A real page per article, such as `/work/name/`, with the slide kept when it's opened from the list | Decided by Mason |
 | Jekyll, run by GitHub Pages itself, so there is no build step to maintain | Decided by Mason |
-| The repository is `linmason.github.io`, so the address is `linmason.github.io`. It began as a copy of `portfolio`, history included, and changes in one do not reach the other | Decided by Mason |
+| The repository is `linmason.github.io`, so the address is `linmason.github.io`. It began as a copy of `portfolio-template`, history included, and changes in one do not reach the other | Decided by Mason |
 | A custom domain | Open. The address is set in one place, `_config.yml` |
 
 - On GitHub Free, Pages needs a public repository. ([docs](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages))
@@ -315,7 +314,7 @@ Without the script, everything can still be read: tiles and Back are ordinary li
 
 Before showing the site to anyone:
 
-- [ ] Put in the real LinkedIn and email links
+- [x] Put in the real LinkedIn and email links
 - [ ] Replace the placeholder projects and notes, or hide them with `published: false`
 
 ---
