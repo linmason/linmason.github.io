@@ -1,0 +1,25 @@
+# The front page, apart from the tiles.
+
+name: Mason Lin
+
+# Browser tab, search results and link previews
+title: Mason Lin, software designer and engineer
+description: Portfolio of Mason Lin, a software designer and engineer crafting calm, structured interactions for the tools people use every day.
+
+# Three lines. The first words of each are gray, the rest is black.
+statement:
+  - { gray: I am, black: a software designer and engineer }
+  - { gray: Crafting, black: "calm, structured interactions" }
+  - { gray: For, black: the tools people use every day }
+
+# TODO: LinkedIn and Email are placeholders
+links:
+  - { name: LinkedIn, url: "https://www.linkedin.com" }
+  - { name: GitHub, url: "https://github.com/linmason" }
+  - { name: Email, url: "mailto:hello@example.com" }
+
+# The first filter shows everything. The others match "kind" in the content files.
+# One or two words each, and four at most, so they fit one line on a phone.
+filters:
+  work: [All, Product, Experiments, Open Source]
+  notes: [Latest, Photography, Writing, Interactive]

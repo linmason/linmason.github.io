@@ -1,0 +1,245 @@
+/* The full page behind each tile. On desktop the headings stay and the rest slides, on phones the whole screen does. */
+
+.full {
+  display: none;
+}
+.reading,
+.turning {
+  scroll-snap-type: none;
+}
+.reading .hero,
+.reading .links,
+.reading .rows {
+  display: none;
+}
+.full picture {
+  display: contents;
+}
+.name,
+#full-title {
+  font: 400 25px/1.2 var(--serif);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  outline: none;
+}
+.full p {
+  margin-top: 1em;
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.full .meta + p {
+  margin-top: 1.3em;
+}
+.full p:first-child {
+  margin-top: 0;
+}
+.name {
+  display: none;
+}
+
+/* what else Markdown can put in an article: one type size, no color */
+.full .words a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.full .words :is(h2, h3):not(#full-title) {
+  margin-top: 1.8em;
+  max-width: 36em;
+  font: 600 18px/1.4 var(--sans);
+}
+.full .words :is(h2, h3):not(#full-title) + p {
+  margin-top: 0.4em;
+}
+.full .words :is(ul, ol) {
+  margin-top: 1em;
+  padding-left: 1.2em;
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.6;
+  list-style: disc;
+}
+.full .words ol {
+  list-style: decimal;
+}
+.full .words li {
+  margin-top: 0.3em;
+}
+.full .words li::marker,
+.full .words blockquote {
+  color: var(--graphite);
+}
+.full .words blockquote {
+  margin-top: 1em;
+}
+.full .words strong {
+  font-weight: 600;
+}
+.full .words :is(code, pre) {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+.full .words pre {
+  margin-top: 1.3em;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.full .words pre code {
+  font-size: inherit;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+}
+.back svg {
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .back:hover svg {
+    transform: translateX(-5px);
+  }
+}
+.turning .full {
+  position: absolute;
+  top: var(--at);
+  left: 0;
+  right: 0;
+}
+
+@media (min-width: 901px) {
+  .reading main {
+    grid-template-rows: auto;
+  }
+  .reading #mason .head,
+  .reading #work .head,
+  .reading #notes .head {
+    grid-row: 1;
+  }
+  .reading .full,
+  .turning .full {
+    grid-column: 2/3; /* not 2: Safari then makes the sliding article too wide */
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    column-gap: var(--gutter);
+    min-height: calc(var(--row) * 3);
+  }
+  .full .body {
+    grid-area: 1/1;
+  }
+  .full .shot {
+    height: calc(var(--row) - var(--gap));
+  }
+  .full .shot + .shot {
+    margin-top: var(--gap);
+  }
+  .full picture img {
+    object-position: 50% 45% !important; /* the wide pictures are framed for this shape */
+  }
+  .full .words {
+    padding: calc(var(--gap) - 5px) 0 calc(var(--gap) * 1.5);
+  }
+  .back {
+    grid-area: 1/2;
+    justify-self: end;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--gap) - 14px);
+    height: 45px;
+    margin: -14px 0 calc(100vh - var(--gap) - 31px);
+    padding: 8px 0;
+  }
+  /* while things slide, the rail covers what passes behind it */
+  .turning main::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: -50vw;
+    width: calc(50vw + var(--margin) + var(--rail));
+    background: var(--paper);
+  }
+  .turning .links {
+    position: relative;
+    z-index: 2;
+  }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  #full-title {
+    font-size: 21px;
+  }
+  .full p,
+  .full .words :is(h2, h3):not(#full-title),
+  .full .words :is(ul, ol) {
+    font-size: 17px;
+  }
+}
+@media (max-width: 900px) {
+  .reading .full,
+  .turning .full {
+    display: block;
+    overflow-x: clip; /* a page waiting off to the right must not widen the screen */
+  }
+  .reading .head,
+  .reading .menu-button {
+    display: none;
+  }
+  .full .body {
+    padding: var(--row) var(--margin) calc(var(--gap) * 1.5);
+  }
+  #full-title {
+    display: none; /* it is in the bar */
+  }
+  .full .meta {
+    margin-top: 0;
+  }
+  .full p,
+  .full .words :is(ul, ol) {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .full .words :is(h2, h3):not(#full-title) {
+    font-size: 17px;
+  }
+  /* the bar on a full page: its title where the section name was, Back where Menu was, each in that place's type */
+  .full .name {
+    display: block;
+    position: fixed;
+    z-index: 3;
+    top: calc(var(--a) - 16px);
+    left: var(--margin);
+    max-width: calc(100% - var(--margin) * 2 - 86px);
+    font: 500 28px/32px var(--sans);
+    letter-spacing: 0;
+  }
+  .back {
+    position: fixed;
+    z-index: 3;
+    top: calc(var(--a) - 28px);
+    right: calc(var(--margin) - 10px);
+    height: 56px;
+    padding: 0 10px;
+    gap: 8px;
+    font: 400 15px/56px var(--mono);
+  }
+  .back svg {
+    width: 18px;
+    height: 12px;
+    stroke-width: 1.6;
+  }
+}
+/* the narrowest phones: keep long titles inside the bar */
+@media (max-width: 350px) {
+  .full .name {
+    font-size: 23px;
+    line-height: 27px;
+  }
+}

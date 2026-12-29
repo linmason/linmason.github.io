@@ -1,0 +1,66 @@
+{%- comment -%}
+  The whole site is this one page. The front page shows the landing block and the tiles; a project or a note is
+  the same page, opened at its article. So every address works on its own, and Back always has a list to slide to.
+{%- endcomment -%}
+{%- assign home = site.data.home -%}
+{%- assign work = site.work | sort: "order" -%}
+{%- assign notes = site.notes | sort: "date" | reverse -%}
+{%- assign start = "/" | relative_url -%}
+{%- assign current = page.collection | default: "mason" -%}
+<!DOCTYPE html>
+<html lang="en"{% if page.collection %} class="reading"{% endif %}>
+<head>
+{% include head.html %}
+<script src="{{ 'assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body>
+
+<button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+  <span>Menu</span>
+  <svg width="22" height="56" viewBox="0 0 22 56" aria-hidden="true"><path d="M3 20l16 16M19 20L3 36"/></svg>
+</button>
+<nav class="menu" id="menu" aria-label="Sections">
+  <a href="{{ start }}#mason" style="--c:var(--mason)" aria-current="{% if current == "mason" %}true{% else %}false{% endif %}"><span class="title">{{ home.name | upcase }}<i class="dot"></i></span></a>
+  <a href="{{ start }}#work" style="--c:var(--work)" aria-current="{% if current == "work" %}true{% else %}false{% endif %}"><span class="title">Work<i class="dot"></i></span></a>
+  <a href="{{ start }}#notes" style="--c:var(--notes)" aria-current="{% if current == "notes" %}true{% else %}false{% endif %}"><span class="title">Notes<i class="dot"></i></span></a>
+</nav>
+
+<div class="bar"></div>
+<div class="edge"></div>
+
+<main id="page" data-title="{{ home.title | escape }}">
+  <section id="mason" style="--c:var(--mason)" aria-label="{{ home.name | escape }}">
+    <header class="head">
+      <h1 class="title"><a href="{{ start }}#mason" aria-current="{% if current == "mason" %}true{% else %}false{% endif %}">{{ home.name | upcase }}<i class="dot"></i></a></h1>
+    </header>
+    <nav class="links" aria-label="Links">
+      <h2 class="title">Links</h2>
+      <ul>
+        {%- for link in home.links %}
+        <li><a href="{{ link.url }}">{{ link.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="hero">
+      <div class="statement">
+        {%- for line in home.statement %}
+        <p><span>{{ line.gray }}</span> {{ line.black }}</p>
+        {%- endfor %}
+      </div>
+      <button class="next" id="next" aria-label="Go to work">
+        <svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><path d="M2 2l13 12L28 2"/></svg>
+      </button>
+    </div>
+  </section>
+
+  {% include section.html id="work" name="Work" entries=work filters=home.filters.work %}
+
+  {% include section.html id="notes" name="Notes" entries=notes filters=home.filters.notes %}
+
+  <article class="full" id="full" aria-labelledby="full-title">
+    {%- if page.collection %}{% include article.html %}{% endif -%}
+  </article>
+</main>
+
+</body>
+</html>

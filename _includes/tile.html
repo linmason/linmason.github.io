@@ -1,0 +1,10 @@
+{%- comment -%} One tile. The whole tile is one link. {%- endcomment -%}
+{%- assign url = include.entry.url | relative_url -%}
+<a class="item" href="{{ url }}" data-kind="{{ include.entry.kind | escape }}">
+        <div class="shot"><img src="{{ url }}tile.jpg" alt="{{ include.entry.alt | escape }}" width="1120" height="840"{% if include.entry.focus %} style="object-position:{{ include.entry.focus }}"{% endif %}{% unless include.soon %} loading="lazy"{% endunless %}></div>
+        <div class="words">
+          <h3>{{ include.entry.title | smartify }}<svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21M16 2l6 6-6 6"/></svg></h3>
+          {% include facts.html entry=include.entry %}
+          <p>{{ include.entry.description | smartify }}</p>
+        </div>
+      </a>

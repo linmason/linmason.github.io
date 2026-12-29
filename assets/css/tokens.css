@@ -1,0 +1,108 @@
+/* Every color, font, space and grid size on the site, and how they change with the width of the window.
+   The reasons are in DESIGN.md, sections 3 to 6. */
+
+/* ---- fonts: the "ext" files hold accented letters beyond Western European, and load only when one is used ---- */
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Urbanist";
+  src: url("../fonts/urbanist-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Urbanist";
+  src: url("../fonts/urbanist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/plex-mono-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light; /* there is no dark theme */
+
+  --paper: #F7F6F3; /* background, everywhere */
+  --ink: #14130F; /* text */
+  --graphite: #6B6862; /* supporting text */
+  --hairline: #D9D6CE; /* the one line */
+
+  /* the only color on the page: one dot per section */
+  --mason: #A13D2E;
+  --work: #2C62A8;
+  --notes: #BF7A12;
+
+  --serif: "Newsreader", Georgia, serif; /* what the content says */
+  --sans: "Urbanist", system-ui, sans-serif; /* section names, filters, reading */
+  --mono: "IBM Plex Mono", ui-monospace, monospace; /* Menu, and the small facts */
+
+  /* desktop grid: rail + two equal columns, three equal rows */
+  --margin: 48px; /* page edge */
+  --rail: 224px; /* left column */
+  --side: var(--rail); /* the column Back sits in, on an article */
+  --gutter: 56px; /* line to content */
+  --gap: 32px; /* the one space between everything */
+  --row: max(176px, calc((100vh - var(--gap) + 4px) / 3)); /* a row, including its gap */
+
+  --ease: cubic-bezier(.4, 0, .1, 1);
+  --snap: proximity; /* scrolling locks onto a tile when it ends near one. Firmer on touch screens, below */
+}
+
+/* narrow desktop */
+@media (min-width: 901px) and (max-width: 1180px) {
+  :root {
+    --margin: 32px;
+    --gutter: 36px;
+    --side: 96px;
+  }
+}
+
+/* phone: four equal rows */
+@media (max-width: 900px) {
+  :root {
+    --margin: 24px;
+    --row: 25vh;
+    --row: 25svh;
+    --a: calc(var(--row) * .34); /* center of the first line in a row */
+    --b: calc(var(--row) * .77); /* center of the filter line in the bar */
+  }
+}
+@media (max-width: 900px) and (min-width: 600px) {
+  :root {
+    --margin: 32px;
+  }
+}
+
+/* a touch screen held upright: every swipe ends on a tile or a section, however far apart they are.
+   Not for a mouse or trackpad, and not sideways, where a tile can be taller than the screen */
+@media (max-width: 900px) and (orientation: portrait) and (pointer: coarse) and (hover: none) {
+  :root {
+    --snap: mandatory;
+  }
+}
