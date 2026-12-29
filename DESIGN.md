@@ -137,6 +137,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 - **Landing block:** the statement fills row 2, with one line at the top, middle and bottom. Links sits in row 3 of the left column. A chevron sits at the bottom center of the page.
 - **Tile:** exactly one row high. Picture in the middle column; title with an arrow at the far right, facts and description in the right column. The whole tile is one link. The words start 5px above the picture's top edge, so the title lines up with the docked heading beside it.
 - A section is never shorter than three rows, even when a filter leaves one tile (default).
+- Safari's own bar stays translucent, so the tiles show through it as they scroll (set by Mason).
 
 ### Article page on desktop (sketched by Mason)
 
@@ -152,6 +153,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 Two columns by four rows. Each row is a quarter of the screen.
 
 - **Top bar:** row 1, always visible. Section name at top left, **Menu** at top right, filters on a second line. **The one line** runs full width under it.
+- **Nothing shows above the top bar**, on phones and in a narrow window on a Mac. The space behind Safari's own bar is plain paper (set by Mason).
 - The active filter has a 7px dot in the section's color, 7px behind the word. The section name in the bar has no dot.
 - On the landing block the bar shows MASON LIN, and LinkedIn, GitHub and Email take the filters' place.
 - **Statement:** one line per row, in rows 2, 3 and 4.
@@ -215,7 +217,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 
 ## 9. Safari fixes to keep
 
-Each of these looks removable. Each fixes something Mason saw in Safari, or a fault found while testing. They pass in Chrome's engine. Mason hasn't confirmed them in Safari yet, so check there early.
+Each of these looks removable. Each fixes something Mason saw in Safari, or a fault found while testing. They pass in Chrome's engine, which can't show Safari's own behavior, so after changing any of them, check in Safari on a Mac and an iPhone.
 
 | Code | What it prevents |
 | --- | --- |
@@ -223,6 +225,7 @@ Each of these looks removable. Each fixes something Mason saw in Safari, or a fa
 | Matching `margin-bottom` on `#notes .head` and negative `margin-top` on `#notes .rows` (phone) | The same jitter in the phone bar. The two margins cancel, so nothing else moves. |
 | `.keys` class with `:where(.keys) :focus-visible` | A black box around the tile after clicking Back. |
 | `grid-column: 2/3` on the article, not `2` | The article being 48px too wide while it slides, then snapping narrower. |
+| `.bar` as a real element with its own background, not a `::before` (phone) | The page showing above the top bar in an article. Safari 26 looks for a fixed or sticky element at the middle of the top edge and colors the area above the page to match, and it skips `::before`. Don't show `.bar` on desktop, or Safari's bar turns solid there. |
 | `overflow-x: clip` on the article (phone) | The waiting article widening the screen and throwing the bar out of step. |
 
 If the pull-past-the-end jitter ever returns, the fallback is `overscroll-behavior-y: none`, which turns the bounce off.
@@ -363,7 +366,8 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 | The keyboard outline runs over the top of the next tile, because each tile includes the 32px gap below it | Mason chose to leave it |
 | Desktop windows shorter than 560px can still jitter when pulled past the end | Accepted, so the last Notes filters stay reachable |
 | On phones 375px wide or less, tiles with long text run up to 24px past three rows | Harmless so far. Check with real text |
-| Never tested on a real iPhone or Android phone | To do |
+| The `.bar` fix has not been confirmed in Safari | Mason to check on iPhone 16 Pro, where he saw the fault, and on a Mac |
+| Never tested on a real Android phone | To do |
 
 ## 16. Open questions for Mason
 

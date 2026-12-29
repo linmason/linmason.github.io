@@ -80,13 +80,15 @@ async function desktopSize(name) {
 async function phoneSize(name) {
   const [bar, middle, right, picture, menuRow] = phoneSizes[name], size = name.split('x').map(Number);
   let page = await visit('', size);
-  expect(`${name} bar`, await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('main'), '::before').height)), bar);
+  expect(`${name} bar`, await page.evaluate(() => document.querySelector('.bar').clientHeight), bar);
   expect(`${name} bar name`, (await box(page, '#mason .title')).middle, middle);
   expect(`${name} Menu, right edge`, (await box(page, '#menu-button span')).right, right);
   const shot = await box(page, '#work .shot img');
   expect(`${name} tile picture`, [shot.width, shot.height], picture);
   await page.click('#menu-button');
   expect(`${name} menu row`, (await box(page, '#menu a')).height, menuRow);
+  const lines = [(await box(page, '.bar')).bottom - 1, (await box(page, '#menu a')).top];
+  check(`${name} the line stays put when the menu opens`, Math.abs(lines[0] - lines[1]) < 0.1, `${lines}`);
   for (const id of ['work', 'notes']) {
     const right = await page.$$eval(`#${id} .filters button`, els => els.at(-1).getBoundingClientRect().right);
     check(`${name} ${id} filters fit on one line`, right <= size[0], `${Math.round(right - size[0])}px too wide`);
@@ -202,6 +204,26 @@ const behavior = {
       return document.documentElement.className;
     });
     check('to an article', states.includes('reading') && !states.includes('turning'), states);
+  },
+  async 'Safari finds a solid bar at the top on phones, and none on desktop'() {
+    // Safari 26 looks at the middle of the top edge for a fixed or sticky element, and takes its color for the area above the page
+    const edge = page => page.evaluate(() => {
+      for (let el = document.elementFromPoint(innerWidth / 2, 6); el; el = el.parentElement) {
+        const { position, backgroundColor } = getComputedStyle(el);
+        if (/fixed|sticky/.test(position)) return `${position} ${backgroundColor}`;
+      }
+      return 'none';
+    });
+    const paper = 'fixed rgb(247, 246, 243)';
+    for (const [size, list, article] of [[phone, /^sticky/, paper], [desktop, /^none$/, 'none']]) {
+      const page = await visit('#work', size);
+      await settled(page);
+      check(`${size}: in the list`, list.test(await edge(page)), await edge(page));
+      await page.click('#work .item'); await page.waitForSelector('.reading');
+      check(`${size}: in an article`, await edge(page) === article, await edge(page));
+      await page.evaluate(() => scrollTo(0, 400)); await settled(page);
+      check(`${size}: in an article, scrolled`, await edge(page) === article, await edge(page));
+    }
   },
   async 'everything can be read without the script'() {
     const page = await visit('', desktop, { javaScriptEnabled: false });

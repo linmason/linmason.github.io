@@ -138,6 +138,7 @@ svg {
   opacity: 0;
 }
 
+.bar,
 .menu,
 .menu-button {
   display: none;
@@ -344,11 +345,13 @@ svg {
   .links .title {
     display: none;
   }
-  main::before {
-    content: "";
+  /* a real element, not ::before: Safari looks for one here, and without it shows the page above the bar */
+  .bar {
+    display: block;
     position: fixed;
     z-index: 1;
     inset: 0 0 auto;
+    box-sizing: content-box; /* the line sits just below the row, where the menu's first line lands */
     height: var(--row);
     background: var(--paper);
     border-bottom: 1px solid var(--hairline);
