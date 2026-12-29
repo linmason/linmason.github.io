@@ -25,17 +25,17 @@ const top = el => el.getBoundingClientRect().top + scrollY - pad();
 const rest = id => id === 'mason' ? 0 : top($(`#${id} .rows`));
 
 /* ---- slide: one eased movement for every jump, handed back the moment you scroll ---- */
-let run = 0;
-const stop = () => { if (run) { cancelAnimationFrame(run); run = 0; root.style.scrollSnapType = ''; } };
+let run = 0, grip = 0;                       // grip: a finger has caught the page mid-slide (see below)
+const halt = snap => { cancelAnimationFrame(run); run = grip = 0; root.style.scrollSnapType = snap; };
+const hold = () => halt('none'), stop = () => halt('');       // hold: stay right here, even between two stops
 function slide(to) {
-  stop();
+  hold();
   to = Math.max(0, Math.min(to, root.scrollHeight - innerHeight));
   const from = scrollY, dist = to - from;
-  if (Math.abs(dist) < 1) return;
-  if (still.matches) return scrollTo(0, to);
+  if (Math.abs(dist) < 1) return stop();
+  if (still.matches) { scrollTo(0, to); return stop(); }
   const time = Math.min(1100, 520 + Math.abs(dist) * .22), t0 = performance.now();
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
-  root.style.scrollSnapType = 'none';
   const step = now => {
     const t = Math.min(1, Math.max(0, (now - t0) / time));
     scrollTo(0, from + dist * ease(t));
@@ -43,8 +43,25 @@ function slide(to) {
   };
   run = requestAnimationFrame(step);
 }
-for (const e of ['wheel', 'touchstart']) addEventListener(e, stop, { passive: true });
+addEventListener('wheel', stop, { passive: true });
 addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End| )/.test(e.key)) stop(); });
+
+/* a finger that catches the page mid-slide holds it right there. Locking comes back once the finger has let go and the page is
+   at rest, and where locking is firm (--snap in tokens.css) the page glides to the nearest stop, so it doesn't jump */
+addEventListener('touchstart', () => {
+  if (run) { hold(); grip = 1; }
+  else if (grip) grip++;
+}, { passive: true });
+async function letGo(e) {
+  const mine = grip;
+  if (!mine || e.touches.length) return;
+  for (let y; y !== scrollY;) { y = scrollY; await wait(100); }
+  if (grip !== mine) return;                 // touched again, or something else is moving the page
+  if (getComputedStyle(root).getPropertyValue('--snap').trim() !== 'mandatory') return stop();
+  const near = [0, ...$$('.item').filter(a => !a.hidden).map(top)].map(y => [Math.abs(y - scrollY), y]);
+  slide(near.sort((a, b) => a[0] - b[0])[0][1]);
+}
+for (const e of ['touchend', 'touchcancel']) addEventListener(e, letGo, { passive: true });
 
 /* ---- which section are we in ---- */
 let active = '';
@@ -182,7 +199,7 @@ async function filter(id, button) {
     for (const a of $$(`#${id} .item`)) a.hidden = !!button.dataset.filter && a.dataset.kind !== button.dataset.filter;
   };
   wanted = '';
-  settle?.(); stop();
+  settle?.(); if (run || grip) hold();
   if (here) { apply(); return go(id); }      // choosing a filter also leaves the article
   if (active === id) {
     if (!still.matches) { page.classList.add('swap'); await wait(200); }

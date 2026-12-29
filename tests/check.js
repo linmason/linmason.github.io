@@ -44,12 +44,20 @@ const box = (page, selector) => page.locator(selector).first().evaluate(el => {
   const r = el.getBoundingClientRect();
   return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height, middle: r.top + r.height / 2 };
 });
-const settled = page => page.waitForFunction(() => new Promise(done => {   // nothing sliding, nothing scrolling
-  const y = scrollY;
-  setTimeout(() => done(y === scrollY && !document.getAnimations().length && !document.documentElement.matches('.turning')), 250);
-}));
+const settled = page => page.evaluate(async () => {      // nothing sliding, nothing scrolling, for a quarter of a second
+  const end = performance.now() + 8000;
+  for (let y, calm = 0; calm < 5 && performance.now() < end;) {
+    y = scrollY;
+    await new Promise(done => setTimeout(done, 50));
+    calm = y === scrollY && !document.getAnimations().length && !document.documentElement.matches('.turning') ? calm + 1 : 0;
+  }
+});
 const closed = async page => { await page.waitForSelector('html:not(.reading, .turning)'); await settled(page); };
 const top = page => page.evaluate(() => scrollY);
+const touches = async page => {                // real touches, so a swipe carries on by itself after the finger lifts
+  const browser = await page.context().newCDPSession(page);
+  return (type, y) => browser.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
+};
 const reading = page => page.evaluate(() => document.documentElement.matches('.reading'));
 
 /* ---- sizes ---- */
@@ -108,6 +116,51 @@ const behavior = {
     await settled(page);
     const tiles = await page.$$eval('.item', els => els.map(el => el.getBoundingClientRect().top));
     check(this.name, tiles.some(y => Math.abs(y - 32) < 1.5), `tops ${tiles.map(Math.round)}`);
+  },
+  async 'only a touch screen held upright locks firmly'() {
+    const snap = async (size, options) => (await visit('', size, options)).evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
+    const touch = { hasTouch: true, isMobile: true };
+    for (const [name, size, options, firm] of [['phone', phone, touch, true], ['tablet', [820, 1180], touch, true],
+      ['phone held sideways', [844, 390], touch, false], ['narrow window with a mouse', phone, {}, false], ['desktop', desktop, {}, false]]) {
+      const got = await snap(size, options);
+      check(`${name}: locks ${firm ? 'firmly' : 'gently'}`, got.includes('mandatory') === firm, got);
+    }
+  },
+  async 'on a phone, the same swipe moves on by a tile or by a section, and never stops in between'() {
+    const page = await visit('', phone, { hasTouch: true, isMobile: true });
+    await page.waitForTimeout(400);
+    const stops = await page.evaluate(() => {
+      const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop), end = document.documentElement.scrollHeight - innerHeight;
+      return [0, ...[...document.querySelectorAll('.item')].map(el => Math.min(end, el.getBoundingClientRect().top + scrollY - bar))];
+    });
+    const finger = await touches(page), goal = stops[1 + await page.locator('#work .item').count()];   // the first note
+    const rests = [0];
+    for (let i = 0; i < stops.length + 2 && rests.at(-1) < goal - 1.5; i++) {
+      await finger('touchStart', 600);
+      for (let y = 575; y >= 450; y -= 25) { await finger('touchMove', y); await page.waitForTimeout(12); }
+      await finger('touchEnd');
+      await settled(page);
+      rests.push(await top(page));
+    }
+    const at = rests.map(y => stops.findIndex(stop => Math.abs(stop - y) < 1.5));
+    check('every swipe ends on a stop', !at.includes(-1), `${rests.map(Math.round)}`);
+    check('no swipe skips or turns back', at.every((n, i) => !i || n - at[i - 1] === 1 || n === at[i - 1]), `${at}`);
+    check('the swipes get from the landing block to Notes', rests.at(-1) >= goal - 1.5, `${rests.map(Math.round)}`);
+  },
+  async 'a finger holds the page still mid-slide, and it then glides to a stop'() {
+    const page = await visit('', phone, { hasTouch: true, isMobile: true });
+    const finger = await touches(page);
+    await page.evaluate(() => document.querySelector('#next').click());
+    await page.waitForFunction(() => scrollY > 150);
+    await finger('touchStart', 400);
+    await page.waitForTimeout(50);
+    const caught = await top(page);
+    await page.waitForTimeout(400);
+    check('it stays where it was caught', caught > 0 && Math.abs(await top(page) - caught) < 1.5, `${caught} then ${await top(page)}`);
+    await finger('touchEnd');
+    await page.waitForTimeout(300); await settled(page);
+    const tile = await page.locator('#work .item').first().evaluate(el => el.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop));
+    check('it ends on a stop', await top(page) < 1.5 || Math.abs(tile) < 1.5, `${await top(page)}`);
   },
   async 'the article picture keeps its width while it slides, both ways'() {
     const page = await visit('#work', desktop);

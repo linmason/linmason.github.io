@@ -71,6 +71,7 @@
   --row: max(176px, calc((100vh - var(--gap) + 4px) / 3)); /* a row, including its gap */
 
   --ease: cubic-bezier(.4, 0, .1, 1);
+  --snap: proximity; /* scrolling locks onto a tile when it ends near one. Firmer on touch screens, below */
 }
 
 /* narrow desktop */
@@ -95,5 +96,13 @@
 @media (max-width: 900px) and (min-width: 600px) {
   :root {
     --margin: 32px;
+  }
+}
+
+/* a touch screen held upright: every swipe ends on a tile or a section, however far apart they are.
+   Not for a mouse or trackpad, and not sideways, where a tile can be taller than the screen */
+@media (max-width: 900px) and (orientation: portrait) and (pointer: coarse) and (hover: none) {
+  :root {
+    --snap: mandatory;
   }
 }

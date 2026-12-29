@@ -7,7 +7,7 @@
   min-width: 0;
 }
 html {
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y var(--snap);
   scroll-padding-top: var(--gap);
   -webkit-text-size-adjust: 100%;
 }

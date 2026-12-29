@@ -180,8 +180,9 @@ Two columns by four rows. Each row is a quarter of the screen.
 | Behavior | What happens |
 | --- | --- |
 | **Docking** | Desktop: MASON LIN starts docked in row 1; Work and Notes rise into rows 2 and 3 and stay. Phone: the next section's name pushes the last one out of the bar. |
-| **Clicking into place** | `scroll-snap-type: y proximity` on the page. Every tile and the landing block are snap points. Turned off on article pages. |
-| **Sliding to a section** | A heading, the chevron or a menu row slides the page there. Scrolling, touching or pressing a scroll key stops the slide at once. |
+| **Clicking into place** | `scroll-snap-type` on the page. Every tile and the landing block are snap points. With a mouse or trackpad it locks when a scroll ends near one (`proximity`). Turned off on article pages. |
+| **Clicking into place, by touch** | The same swipe that moves to the next tile also moves to the next section, although that is a row further away (set by Mason). So on a touch screen held upright, every swipe ends on a stop (`mandatory`). Touch only (set by Mason). Not sideways, where a tile can be taller than the screen (default). The setting is `--snap` in `tokens.css`. |
+| **Sliding to a section** | A heading, the chevron or a menu row slides the page there. Scrolling, touching or pressing a scroll key stops the slide at once. After a touch, the page glides to the nearest stop once it's let go. |
 | **Filtering** | The list fades out, changes and fades back at the top of the section. Choosing a filter in another section slides there. |
 | **Opening an article, desktop** | The left column holds still. Everything beside it slides left and the article slides in from the right. |
 | **Opening an article, phone** | The whole screen slides, top bar included. The line under the bar appears still. |
@@ -286,6 +287,7 @@ Plain files and no client-side framework. GitHub Pages runs Jekyll, which puts t
 | Part of the script | Job |
 | --- | --- |
 | `rest(id)`, `slide(to)` | Where a section rests, and the eased slide there |
+| `hold`, `letGo` | Keep the page still under a finger that catches it mid-slide, then glide to the nearest stop |
 | `read()`, `light(id)` | Works out the current section and fills its dot |
 | `load`, `warm` | Fetches an article from its own page as soon as its tile is reached for |
 | `visit`, `open`, `close`, `turn`, `sideways` | The article slide in both directions |
@@ -362,16 +364,16 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 
 | Gap | Status |
 | --- | --- |
-| A short scroll can stop between the landing block and Work, and partway between phone tiles | Open. Mason was told and hasn't chosen |
+| With a mouse or trackpad, a short scroll can stop between the landing block and Work | Open. Mason was told and hasn't chosen. Solved for touch |
 | The keyboard outline runs over the top of the next tile, because each tile includes the 32px gap below it | Mason chose to leave it |
 | Desktop windows shorter than 560px can still jitter when pulled past the end | Accepted, so the last Notes filters stay reachable |
-| On phones 375px wide or less, tiles with long text run up to 24px past three rows | Harmless so far. Check with real text |
+| On phones 375px wide or less, tiles with long text run past three rows, so swiping back up can stop at the tile's end instead of its start | Harmless so far, and it keeps the last line readable. Check with real text |
 | The solid area above the bar can only be confirmed in Safari itself | Mason to check the list and an article, on a Mac and on iPhone 16 Pro |
 | Never tested on a real Android phone | To do |
 
 ## 16. Open questions for Mason
 
-1. Should the landing block and phone tiles lock into place like the desktop tiles?
+1. With a mouse or trackpad, should the landing block lock into place as firmly as it does by touch?
 2. Should the phone bar keep a full quarter of the screen?
 3. Where does the HCI research go? Suggestion: a Research filter under Work, so no new section is needed.
 4. Which project becomes the first real article?
