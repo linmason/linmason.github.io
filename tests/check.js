@@ -304,7 +304,7 @@ const behavior = {
         };
       });
       if (width > 900) check(`${name} statement: the second sentence is one line`, at.lines === 1, `${at.lines} lines`);
-      else check(`${name} statement: the second sentence starts on row 3`, Math.abs(at.rows - 1) < 0.02, `${at.rows} rows down`);
+      else check(`${name} statement: the sentences share three rows equally`, Math.abs(at.rows - 1.5) < 0.02, `${at.rows} rows apart`);
       check(`${name} statement: space between the sentences`, at.gap >= (width > 900 ? 0 : 30), `${at.gap}px`);
       check(`${name} statement: clear of the chevron and the edge`, at.under > 20 && at.right <= width, `${at.under}px, ${at.right}px`);
       check(`${name} statement: hyphenated words stay whole`, !at.split);

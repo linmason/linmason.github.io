@@ -106,7 +106,7 @@ Each family has one job (set by Mason).
 | Text | Desktop | Phone |
 | --- | --- | --- |
 | MASON LIN, Work, Notes (and Links, desktop only) | Urbanist 500, 24/1.2 | Urbanist 500, 28/36px |
-| Statement | Newsreader 350, -.015em. 4.75% of its column, so 48.6px at most. Three evenly spaced lines | same, 8.6% of its column or .175 of a row, whichever is smaller, from 21px to 50px, /1.14 |
+| Statement | Newsreader 350, -.015em. 4.75% of its column, so 48.6px at most. Three evenly spaced lines | same, 10.2% of its column or .21 of a row, whichever is smaller, from 26px to 50px, /1.14 |
 | Tile title | Newsreader 400, 25/1.2, -.005em (21px at 901–1180px) | 23/1.16 |
 | Tile description | Urbanist 450, 16/1.5, graphite, max 46ch (15/1.45 at 901–1180px) | 16/1.4 |
 | Small facts | Plex Mono 400, 13/1.6, graphite | same |
@@ -156,7 +156,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 - **The bar, and everything above it, is solid** (set by Mason). The rule: if the top bar covers the full width and the content scrolls into it, nothing shows through the bar or above it, behind Safari's own bar included. That is every view in this layout: landing block, tiles, articles and menu.
 - The active filter has a 7px dot in the section's color, 7px behind the word. The section name in the bar has no dot.
 - On the landing block the bar shows MASON LIN, and LinkedIn, GitHub and Email take the filters' place.
-- **Statement:** the first sentence starts on row 2 and the second on row 3 (set by Mason). The type is as large as still leaves space between them. Row 4 holds the chevron.
+- **Statement:** the two sentences share rows 2, 3 and 4 equally, so the second starts halfway down row 3 (set by Mason). This is the one exception to starting every block on a row: it lets the type be larger and still leaves space between the two.
 - **Tile:** picture takes two rows, words take one.
 
 ### Phone menu (revised by Mason, comment by comment)

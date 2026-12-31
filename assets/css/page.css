@@ -441,12 +441,12 @@ svg {
   }
   .statement {
     display: grid;
-    grid-auto-rows: var(--row); /* one sentence per row, in rows 2 and 3 */
+    grid-auto-rows: calc(var(--row) * 1.5); /* two sentences share the three rows under the bar */
     padding: 0 var(--margin);
   }
   .statement p {
     padding-top: calc(var(--a) - 0.57em);
-    font-size: clamp(21px, min(8.6cqi, calc(var(--row) * 0.175)), 50px); /* as large as leaves space before the next row */
+    font-size: clamp(26px, min(10.2cqi, calc(var(--row) * 0.21)), 50px); /* as large as leaves space between the two */
   }
   .next {
     position: absolute;
