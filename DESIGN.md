@@ -106,7 +106,7 @@ Each family has one job (set by Mason).
 | Text | Desktop | Phone |
 | --- | --- | --- |
 | MASON LIN, Work, Notes (and Links, desktop only) | Urbanist 500, 24/1.2 | Urbanist 500, 28/36px |
-| Statement | Newsreader 350, -.015em. 4.75% of its column, so 48.6px at most. Three evenly spaced lines | same, 10.2% of its column or .21 of a row, whichever is smaller, from 26px to 50px, /1.14 |
+| Statement | Newsreader 350, -.015em. 4.75% of its column, so 48.6px at most. Three evenly spaced lines | same, 10.7% of its column, smaller on a short phone, 64px at most. Eight evenly spaced lines |
 | Tile title | Newsreader 400, 25/1.2, -.005em (21px at 901–1180px) | 23/1.16 |
 | Tile description | Urbanist 450, 16/1.5, graphite, max 46ch (15/1.45 at 901–1180px) | 16/1.4 |
 | Small facts | Plex Mono 400, 13/1.6, graphite | same |
@@ -156,7 +156,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 - **The bar, and everything above it, is solid** (set by Mason). The rule: if the top bar covers the full width and the content scrolls into it, nothing shows through the bar or above it, behind Safari's own bar included. That is every view in this layout: landing block, tiles, articles and menu.
 - The active filter has a 7px dot in the section's color, 7px behind the word. The section name in the bar has no dot.
 - On the landing block the bar shows MASON LIN, and LinkedIn, GitHub and Email take the filters' place.
-- **Statement:** the two sentences share rows 2, 3 and 4 equally, so the second starts halfway down row 3 (set by Mason). This is the one exception to starting every block on a row: it lets the type be larger and still leaves space between the two.
+- **Statement:** both sentences in one block, as on desktop, filling the space under the bar (set by Mason). Its lines are evenly spaced, and the chevron keeps a clear space above it, about a third of a row (set by Mason). Upright, the words make eight lines, and held sideways, three. If the words change, count the lines again and set `--lines` in `page.css`.
 - **Tile:** picture takes two rows, words take one.
 
 ### Phone menu (revised by Mason, comment by comment)

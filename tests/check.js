@@ -289,25 +289,33 @@ const behavior = {
       check(`${size}: solid above an article`, got === wanted, got);
     }
   },
-  async 'the statement keeps its place and its space, on every size'() {
-    const sizes = [...Object.keys(desktopSizes), ...Object.keys(phoneSizes), '1440x600', '1181x800', '901x700', '820x1180', '700x900', '402x717', '375x553', '320x568', '874x340'];
+  async 'the statement is one evenly spaced block, clear of the chevron, on every size'() {
+    const sizes = [...Object.keys(desktopSizes), ...Object.keys(phoneSizes), '1440x600', '1181x800', '901x700', '820x1180', '700x900', '402x717', '390x664', '375x553', '320x568', '874x340'];
     for (const name of sizes) {
       const [width, height] = name.split('x').map(Number), page = await visit('', [width, height]);
       const at = await page.evaluate(() => {
-        const text = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect(); };
-        const [first, second] = [...document.querySelectorAll('.statement p')].map(text), row = document.querySelector('.head').getBoundingClientRect().height;
+        const lines = [];                                                      // the top and bottom of every line of text
+        for (const p of document.querySelectorAll('.statement p')) {
+          const words = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+          for (let node; (node = words.nextNode());) for (let i = 0; i < node.length; i++) {
+            if (node.data[i] === ' ') continue;
+            const letter = document.createRange(); letter.setStart(node, i); letter.setEnd(node, i + 1);
+            const { top, bottom, right } = letter.getBoundingClientRect(), last = lines.at(-1);
+            if (last && Math.abs(last.top - top) < 5) last.right = Math.max(last.right, right); else lines.push({ top, bottom, right });
+          }
+        }
+        const steps = lines.slice(1).map((line, i) => line.top - lines[i].top);
         return {
-          rows: Math.round(second.top - first.top) / row, gap: Math.round(second.top - first.bottom),
-          under: Math.round(document.querySelector('.next svg').getBoundingClientRect().top - second.bottom),
-          right: Math.max(first.right, second.right), lines: Math.round(second.height / parseFloat(getComputedStyle(document.querySelector('.statement p')).fontSize)),
+          lines: lines.length, uneven: Math.max(...steps) - Math.min(...steps), size: parseFloat(getComputedStyle(document.querySelector('.statement p')).fontSize),
+          step: Math.min(...steps), under: document.querySelector('.next svg').getBoundingClientRect().top - lines.at(-1).bottom, right: Math.max(...lines.map(line => line.right)),
           split: [...document.querySelectorAll('.statement b')].some(el => el.getClientRects().length > 1),
         };
       });
-      if (width > 900) check(`${name} statement: the second sentence is one line`, at.lines === 1, `${at.lines} lines`);
-      else check(`${name} statement: the sentences share three rows equally`, Math.abs(at.rows - 1.5) < 0.02, `${at.rows} rows apart`);
-      check(`${name} statement: space between the sentences`, at.gap >= (width > 900 ? 0 : 30), `${at.gap}px`);
-      check(`${name} statement: clear of the chevron and the edge`, at.under > 20 && at.right <= width, `${at.under}px, ${at.right}px`);
-      check(`${name} statement: hyphenated words stay whole`, !at.split);
+      const wanted = width <= 900 && height > width ? 8 : 3;
+      check(`${name} statement: ${wanted} lines`, at.lines === wanted, `${at.lines} lines, so --lines in page.css may need changing`);
+      check(`${name} statement: evenly spaced`, at.uneven < 2 && at.step >= at.size * 1.05, `steps differ by ${at.uneven.toFixed(1)}px, ${at.step.toFixed(1)}px apart at ${at.size}px`);
+      check(`${name} statement: clear space above the chevron`, at.under >= 40, `${Math.round(at.under)}px`);
+      check(`${name} statement: inside the window, hyphenated words whole`, at.right <= width && !at.split);
       await page.context().close();
     }
   },
