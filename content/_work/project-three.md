@@ -1,6 +1,6 @@
 ---
 title: "Project three — what it is, in brief"
-kind: Open Source
+kind: Research
 order: 3
 facts: [First fact, Second fact, Third fact]
 description: "Placeholder text. The first sentence says what this is, and the second says what my part in it was."

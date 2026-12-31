@@ -43,7 +43,7 @@ A portfolio for a software designer and engineer with a background in HCI resear
 
 ```
 Landing (#mason)   MASON LIN · two-sentence statement · Links · chevron down
-Work    (#work)    filters: All, Product, Experiments, Open Source       4 tiles
+Work    (#work)    filters: All, Product, Exploration, Research          4 tiles
 Notes   (#notes)   filters: Latest, Photography, Writing, Interactive    5 tiles
 Article (/work/name/ or /notes/name/)    one full page per tile, which slides in from the right
 ```
@@ -256,7 +256,7 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 
 ### What isn't real yet
 
-- **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are from the prototype.
+- **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real: Mason set the ones for Work, and the ones for Notes are from the prototype.
 - **All the pictures are stand-ins made by Claude.**
 
 Stand-in claims never go into the repository, because its history is public too.
@@ -373,9 +373,8 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 
 1. With a mouse or trackpad, should the landing block lock into place as firmly as it does by touch?
 2. Should the phone bar keep a full quarter of the screen?
-3. Where does the HCI research go? Suggestion: a Research filter under Work, so no new section is needed.
-4. Which project becomes the first real article?
-5. Do the pictures stay black and white once they show real work?
+3. Which project becomes the first real article?
+4. Do the pictures stay black and white once they show real work?
 
 ---
 
