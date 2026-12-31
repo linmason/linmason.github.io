@@ -11,9 +11,9 @@ const desktop = [1440, 860], phone = [390, 760];
 /* ---- what section 14 expects, within 1.5px ---- */
 const desktopSizes = {
   //            line  picture      left  row    heading tops     article picture  Back  statement
-  '1440x860':  [292, [492, 245.3], 348, 277.3, [25, 302, 580], [744, 245.3], 1372, 52],
-  '1920x1080': [532, [492, 318.7], 588, 350.7, [25, 376, 726], [744, 318.7], 1612, 52],
-  '1024x700':  [256, [336, 192],   292, 224,   [25, 249, 473], [568, 192],   992, 37.4],
+  '1440x860':  [292, [492, 245.3], 348, 277.3, [25, 302, 580], [744, 245.3], 1372, 48.6],
+  '1920x1080': [532, [492, 318.7], 588, 350.7, [25, 376, 726], [744, 318.7], 1612, 48.6],
+  '1024x700':  [256, [336, 192],   292, 224,   [25, 249, 473], [568, 192],   992, 33.3],
 };
 const phoneSizes = {
   //          bar  name  right  picture      menu row
@@ -68,7 +68,7 @@ async function desktopSize(name) {
     const main = document.querySelector('main');
     return main.getBoundingClientRect().left + parseFloat(getComputedStyle(main, '::before').left);
   }), line);
-  expect(`${name} statement`, await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.statement')).fontSize)), statement);
+  expect(`${name} statement`, await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.statement p')).fontSize)), statement);
   const shot = await box(page, '#work .shot');
   expect(`${name} tile picture`, [shot.width, shot.height], picture);
   expect(`${name} tile picture, left edge`, shot.left, left);
@@ -287,6 +287,28 @@ const behavior = {
       await page.goto(new URL(article, base).href);
       got = await along(page);
       check(`${size}: solid above an article`, got === wanted, got);
+    }
+  },
+  async 'the statement keeps its place and its space, on every size'() {
+    const sizes = [...Object.keys(desktopSizes), ...Object.keys(phoneSizes), '1440x600', '1181x800', '901x700', '820x1180', '700x900', '402x717', '375x553', '320x568', '874x340'];
+    for (const name of sizes) {
+      const [width, height] = name.split('x').map(Number), page = await visit('', [width, height]);
+      const at = await page.evaluate(() => {
+        const text = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect(); };
+        const [first, second] = [...document.querySelectorAll('.statement p')].map(text), row = document.querySelector('.head').getBoundingClientRect().height;
+        return {
+          rows: Math.round(second.top - first.top) / row, gap: Math.round(second.top - first.bottom),
+          under: Math.round(document.querySelector('.next svg').getBoundingClientRect().top - second.bottom),
+          right: Math.max(first.right, second.right), lines: Math.round(second.height / parseFloat(getComputedStyle(document.querySelector('.statement p')).fontSize)),
+          split: [...document.querySelectorAll('.statement b')].some(el => el.getClientRects().length > 1),
+        };
+      });
+      if (width > 900) check(`${name} statement: the second sentence is one line`, at.lines === 1, `${at.lines} lines`);
+      else check(`${name} statement: the second sentence starts on row 3`, Math.abs(at.rows - 1) < 0.02, `${at.rows} rows down`);
+      check(`${name} statement: space between the sentences`, at.gap >= (width > 900 ? 0 : 30), `${at.gap}px`);
+      check(`${name} statement: clear of the chevron and the edge`, at.under > 20 && at.right <= width, `${at.under}px, ${at.right}px`);
+      check(`${name} statement: hyphenated words stay whole`, !at.split);
+      await page.context().close();
     }
   },
   async 'links to other sites open in a new tab, and Email does not'() {

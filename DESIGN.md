@@ -42,7 +42,7 @@ A portfolio for a software designer and engineer with a background in HCI resear
 ## 2. Structure
 
 ```
-Landing (#mason)   MASON LIN · three-line statement · Links · chevron down
+Landing (#mason)   MASON LIN · two-sentence statement · Links · chevron down
 Work    (#work)    filters: All, Product, Experiments, Open Source       4 tiles
 Notes   (#notes)   filters: Latest, Photography, Writing, Interactive    5 tiles
 Article (/work/name/ or /notes/name/)    one full page per tile, which slides in from the right
@@ -86,7 +86,7 @@ These live in `assets/css/tokens.css`.
 | Width | Overrides |
 | --- | --- |
 | 901–1180px | `--margin: 32px; --gutter: 36px`, tile column gap 28px, article Back column 96px |
-| 600–900px | `--margin: 32px`, statement 50px |
+| 600–900px | `--margin: 32px` |
 | Up to 900px | `--margin: 24px; --row: 25svh` (fallback `25vh`), `--a: calc(var(--row) * .34)`, `--b: calc(var(--row) * .77)` |
 
 `--a` is the center of the first line in a phone row. `--b` is the center of the filter line in the phone bar.
@@ -106,7 +106,7 @@ Each family has one job (set by Mason).
 | Text | Desktop | Phone |
 | --- | --- | --- |
 | MASON LIN, Work, Notes (and Links, desktop only) | Urbanist 500, 24/1.2 | Urbanist 500, 28/36px |
-| Statement | Newsreader 350, `clamp(31px, 3.65vw, 52px)`/1.14, -.015em | same, `clamp(31px, 9.4vw, 50px)` |
+| Statement | Newsreader 350, -.015em. 4.75% of its column, so 48.6px at most. Three evenly spaced lines | same, 8.6% of its column or .175 of a row, whichever is smaller, from 21px to 50px, /1.14 |
 | Tile title | Newsreader 400, 25/1.2, -.005em (21px at 901–1180px) | 23/1.16 |
 | Tile description | Urbanist 450, 16/1.5, graphite, max 46ch (15/1.45 at 901–1180px) | 16/1.4 |
 | Small facts | Plex Mono 400, 13/1.6, graphite | same |
@@ -117,7 +117,7 @@ Each family has one job (set by Mason).
 | Menu | not shown | Plex Mono 400, 15px |
 
 - Only the name is in capitals. Everything else is sentence case.
-- Two tones do the work of size and weight. In the statement, "I am", "Crafting" and "For" are graphite and the rest is ink.
+- Two tones do the work of size and weight. In the statement, "I design" and "To extend" are graphite and the rest is ink.
 - No bold or italic Newsreader. Nothing smaller than 13px.
 - **Other things in an article's text** (default, added when the site was built, because the prototype only had paragraphs): links are ink with a 1px underline, headings are Urbanist 600 at the size of the text, lists have graphite markers, quotes are graphite, and code is Plex Mono.
 
@@ -134,7 +134,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 
 - **The one line** is 1px, `--hairline`, vertical, on the right edge of the left column. It runs the full height of the page.
 - **Left column heading:** name on the left, 9px dot 32px short of the line. Hollow (1.5px ring) when you're elsewhere, filled when you're in that section. Filters are listed underneath and are only highlighted, **never dotted** (set by Mason).
-- **Landing block:** the statement fills row 2, with one line at the top, middle and bottom. Links sits in row 3 of the left column. A chevron sits at the bottom center of the page.
+- **Landing block:** the statement is two sentences in one block, in row 2 (set by Mason). They make three lines, at the top, middle and bottom of the row, and the lines break in the same places at every width. Links sits in row 3 of the left column. A chevron sits at the bottom center of the page.
 - **Tile:** exactly one row high. Picture in the middle column; title with an arrow at the far right, facts and description in the right column. The whole tile is one link. The words start 5px above the picture's top edge, so the title lines up with the docked heading beside it.
 - A section is never shorter than three rows, even when a filter leaves one tile (default).
 - Safari's own bar stays translucent, so the tiles show through it as they scroll (set by Mason).
@@ -156,7 +156,7 @@ Two columns by four rows. Each row is a quarter of the screen.
 - **The bar, and everything above it, is solid** (set by Mason). The rule: if the top bar covers the full width and the content scrolls into it, nothing shows through the bar or above it, behind Safari's own bar included. That is every view in this layout: landing block, tiles, articles and menu.
 - The active filter has a 7px dot in the section's color, 7px behind the word. The section name in the bar has no dot.
 - On the landing block the bar shows MASON LIN, and LinkedIn, GitHub and Email take the filters' place.
-- **Statement:** one line per row, in rows 2, 3 and 4.
+- **Statement:** the first sentence starts on row 2 and the second on row 3 (set by Mason). The type is as large as still leaves space between them. Row 4 holds the chevron.
 - **Tile:** picture takes two rows, words take one.
 
 ### Phone menu (revised by Mason, comment by comment)
@@ -258,7 +258,6 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 
 - **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are from the prototype.
 - **All the pictures are stand-ins made by Claude.**
-- The statement is provisional.
 
 Stand-in claims never go into the repository, because its history is public too.
 
@@ -334,7 +333,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 | Docked heading tops (MASON LIN, Work, Notes) | 25, 302, 580 | 25, 376, 726 | 25, 249, 473 |
 | Article picture | 744 × 245 | 744 × 319 | 568 × 192 |
 | Back, right edge | 1372 | 1612 | 992 |
-| Statement size | 52px | 52px | 37.4px |
+| Statement size | 48.6px | 48.6px | 33.3px |
 
 | Check | 390 × 760 | 360 × 640 |
 | --- | --- | --- |

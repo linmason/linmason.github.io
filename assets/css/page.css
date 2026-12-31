@@ -231,10 +231,14 @@ svg {
   }
   .statement {
     height: calc(var(--row) - var(--gap));
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    font-size: clamp(31px, 3.65vw, 52px);
+  }
+  /* one block in row 2, with every line evenly spaced, whether it starts a sentence or carries one on */
+  .statement p {
+    font-size: 4.75cqi; /* a share of the column, so the lines break in the same places at every width */
+    line-height: calc((var(--row) - var(--gap) - 1.14em) / 2);
+  }
+  .statement p:first-child {
+    margin-top: calc((1.14em - (var(--row) - var(--gap) - 1.14em) / 2) / 2);
   }
   .next {
     position: absolute;
@@ -296,13 +300,21 @@ svg {
 }
 
 .statement {
+  container-type: inline-size;
   font-family: var(--serif);
   font-weight: 350;
   line-height: 1.14;
   letter-spacing: -0.015em;
 }
+.statement p {
+  text-wrap: balance;
+}
 .statement span {
   color: var(--graphite);
+}
+.statement b {
+  font-weight: inherit;
+  white-space: nowrap; /* a word with a hyphen stays on one line */
 }
 .next {
   display: grid;
@@ -429,13 +441,12 @@ svg {
   }
   .statement {
     display: grid;
-    grid-template-rows: repeat(3, var(--row));
+    grid-auto-rows: var(--row); /* one sentence per row, in rows 2 and 3 */
     padding: 0 var(--margin);
-    font-size: clamp(31px, 9.4vw, 50px);
   }
   .statement p {
     padding-top: calc(var(--a) - 0.57em);
-    max-width: 15em;
+    font-size: clamp(21px, min(8.6cqi, calc(var(--row) * 0.175)), 50px); /* as large as leaves space before the next row */
   }
   .next {
     position: absolute;
@@ -542,12 +553,6 @@ svg {
     overflow: hidden;
   }
 }
-@media (max-width: 900px) and (min-width: 600px) {
-  .statement {
-    font-size: 50px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

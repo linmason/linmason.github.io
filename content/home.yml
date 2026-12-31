@@ -4,13 +4,14 @@ name: Mason Lin
 
 # Browser tab, search results and link previews
 title: MASON LIN
-description: Portfolio of Mason Lin, a software designer and engineer crafting calm, structured interactions for the tools people use every day.
+description: I design spatially anchored, socially situated and workflow-adaptive interactions to extend how people navigate, connect and work.
 
-# Three lines. The first words of each are gray, the rest is black.
+# Two sentences. The first words of each are gray, the rest is black.
 statement:
-  - { gray: I am, black: a software designer and engineer }
-  - { gray: Crafting, black: "calm, structured interactions" }
-  - { gray: For, black: the tools people use every day }
+  - gray: I design
+    black: spatially anchored, socially situated and workflow-adaptive interactions
+  - gray: To extend
+    black: how people navigate, connect and work
 
 links:
   - { name: LinkedIn, url: "https://www.linkedin.com/in/masonlin-/" }
