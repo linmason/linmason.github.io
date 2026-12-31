@@ -1,6 +1,6 @@
 ---
 title: "Note one — what it is about"
-kind: Photography
+kind: Postcard
 date: 2026-01-05
 facts: [A fact]
 description: "Placeholder text. One or two sentences on what this note is about and why it is worth reading."

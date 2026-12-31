@@ -1,6 +1,6 @@
 ---
 title: "Note three — what it is about, in a few words"
-kind: Writing
+kind: Fieldnote
 date: 2026-01-03
 facts: [A fact]
 description: "Placeholder text. One or two sentences on what this note is about and why it is worth reading."

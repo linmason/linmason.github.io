@@ -44,7 +44,7 @@ A portfolio for a software designer and engineer with a background in HCI resear
 ```
 Landing (#mason)   MASON LIN · two-sentence statement · Links · chevron down
 Work    (#work)    filters: All, Product, Research, Exploration          4 tiles
-Notes   (#notes)   filters: Latest, Photography, Writing, Interactive    5 tiles
+Notes   (#notes)   filters: Latest, Postcard, Fieldnote                  5 tiles
 Article (/work/name/ or /notes/name/)    one full page per tile, which slides in from the right
 ```
 
@@ -256,7 +256,7 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 
 ### What isn't real yet
 
-- **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real: Mason set the ones for Work, and the ones for Notes are from the prototype.
+- **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real (set by Mason).
 - **All the pictures are stand-ins made by Claude.**
 
 Stand-in claims never go into the repository, because its history is public too.

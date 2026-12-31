@@ -1,6 +1,6 @@
 ---
 title: "Note two — what it is"
-kind: Interactive
+kind: Fieldnote
 date: 2026-01-04
 facts: [A fact]
 description: "Placeholder text. One or two sentences on what this note is about and why it is worth reading."
