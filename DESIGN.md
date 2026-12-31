@@ -43,7 +43,7 @@ A portfolio for a software designer and engineer with a background in HCI resear
 
 ```
 Landing (#mason)   MASON LIN · two-sentence statement · Links · chevron down
-Work    (#work)    filters: All, Product, Exploration, Research          4 tiles
+Work    (#work)    filters: All, Product, Research, Exploration          4 tiles
 Notes   (#notes)   filters: Latest, Photography, Writing, Interactive    5 tiles
 Article (/work/name/ or /notes/name/)    one full page per tile, which slides in from the right
 ```
