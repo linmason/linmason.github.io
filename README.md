@@ -61,6 +61,18 @@ What it involves:
    | `wide.jpg` | 1504 × 640 | The top of the article on desktop, and link previews. Keep the subject in the middle band |
    | Any other name | 1504 × 841 | Pictures in the text, as many as you like, each on its own line |
 
+   **Drawings and screens** would lose their meaning if they were cropped, so they can be shown whole. Add `"row"` or `"tall"` after the file name, and make a second version for phones, with the same name and `-phone` at the end:
+
+   ```markdown
+   ![What the drawing shows](my-project/map.jpg "tall")
+   ```
+
+   | File | Size | Used for |
+   | --- | --- | --- |
+   | `map.jpg`, with `"row"` | 1488 × 490 | Desktop, one row high |
+   | `map.jpg`, with `"tall"` | 1488 × 1044 | Desktop, two rows high |
+   | `map-phone.jpg` | 1026 × 1074 | Phones, for both |
+
    Black and white, JPG at about 80% quality. **Remove the photo's metadata when exporting**, because phone photos carry the place they were taken, and this repository is public.
 
 3. **Check** it, as below, then push.

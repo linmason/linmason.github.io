@@ -142,7 +142,7 @@ Three columns by three rows. The page is 1400px wide at most, centered.
 ### Article page on desktop (sketched by Mason)
 
 - The left column stays. The rest becomes a wide column plus a **Back column as wide as the left one (224px)**.
-- Picture in row 1, title from row 2, level with Work. Then facts, text, a second picture of the same height, and more text.
+- Picture in row 1, title from row 2, level with Work. Then facts, text, a second picture of the same height, and more text. A drawing can be two rows high (set by Mason).
 - **← Back** sits at the top right, level with MASON LIN, and stays there while you scroll.
 - The dot of the section you came from stays filled.
 
@@ -246,6 +246,7 @@ If the pull-past-the-end jitter ever returns, the fallback is `overscroll-behavi
 | Any other name | 1504 × 841 | Pictures in the text, all sizes. The prototype had one per article; the site allows any number |
 
 - Pictures are cropped to fit. Tiles are about 2:1 on desktop and nearly square on phones. The wide picture shows at about 3:1, so keep the subject in the middle band. An entry can set a focal point (`focus`) for its tile.
+- **Drawings and screens** (set by Mason, for the article about this site): shown whole, never cropped, on a plain gray ground (`#D5D2CA`). Small labels in Urbanist are fine inside them, and the section dots keep their color, because there they are the subject. Everything else stays black and white. Phones get their own version with the same parts rearranged, so nothing gets too small to read. [README.md](README.md) has the sizes.
 - **Glyphs:** four strokes, 1.25px, in ink: arrow right (open), arrow left (back), chevron down (next), cross (close). There is no icon set.
 - **Favicon:** the red dot, hollow, as it looks beside a section you're not in (set by Mason). Not solid: on a light background, a solid red circle looks like the Japanese flag, and Safari adds a light background to dark icons in dark mode. In tabs it is transparent. The iPhone home screen icon has the paper color behind it, because iPhones turn transparent areas black. **Sharing picture** (`assets/social.png`): a screenshot of the landing block at 1200 × 630, taken at double size. Take a new one if the statement changes (default).
 
@@ -257,8 +258,9 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 
 ### What isn't real yet
 
-- **Every project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real (set by Mason).
-- **All the pictures are stand-ins made by Claude.**
+- **Chunked spatial navigation is real.** It is the first real article, with Mason's words and design (set by Mason). The projects, text and pictures seen inside its screens are placeholders, and it says so.
+- **Every other project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real (set by Mason).
+- **All the other pictures are stand-ins made by Claude.**
 
 Stand-in claims never go into the repository, because its history is public too.
 
@@ -374,8 +376,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 
 1. With a mouse or trackpad, should the landing block lock into place as firmly as it does by touch?
 2. Should the phone bar keep a full quarter of the screen?
-3. Which project becomes the first real article?
-4. Do the pictures stay black and white once they show real work?
+3. Do the pictures stay black and white once they show other real work? In the article about this site they do, apart from the dots.
 
 ---
 

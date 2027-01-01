@@ -15,6 +15,11 @@
 .full picture {
   display: contents;
 }
+/* a drawing is shown whole. It can be two rows high on desktop */
+.full .drawn img {
+  object-fit: contain;
+  object-position: center !important;
+}
 .name,
 #full-title {
   font: 400 25px/1.2 var(--serif);
@@ -136,6 +141,9 @@
   }
   .full .shot {
     height: calc(var(--row) - var(--gap));
+  }
+  .full .tall {
+    height: calc(var(--row) * 2 - var(--gap));
   }
   .full .shot + .shot {
     margin-top: var(--gap);
