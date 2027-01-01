@@ -1,6 +1,6 @@
 ---
 title: "Chunked spatial navigation"
-kind: Exploration
+kind: Experiment
 order: 0
 facts: [Design showcase, December 2026]
 description: "The design of this site: one scroll that is easy to orient in, chunked into clear steps that build a spatial map."
