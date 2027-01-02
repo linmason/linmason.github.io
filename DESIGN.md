@@ -259,7 +259,7 @@ For articles that explain something a photo can't (set by Mason, in the article 
 - **Other people's products are drawn, not copied:** a few flat blocks that show the one idea, with no screenshots or logos (set by Mason). Page `#F7F6F3`, pictures `#D5D2CA`, text lines `#A6A39C`, anything behind `#8F8C85`. What matters most is ink, `#14130F`.
 - **Flat:** no shadows, gradients, round corners or device frames. Arrows and outlines are ink, about 2px. An outline marks the one thing to compare.
 - **Labels**, only where needed: Urbanist 500, about 14px on desktop and never under 11px on phones. Ink for what it is, graphite for whose it is, as in "The sheet Polestar".
-- **Screens** are real captures of this site, at 1440 × 860 and 402 × 717, showing the placeholder projects. If a filter name or the layout changes, take them again.
+- **Screens** are real captures of this site, at 1440 × 860 and 402 × 717, showing the placeholder projects. If a filter name or the layout changes, make them again with the scripts in `drawings/` ([README.md](README.md) says how).
 - **A window and a phone together:** the phone stands in front, at the lower right, with a gap of ground around it so the two don't merge (set by Mason). The ground is darker there, `#8F8C85`. In `wide.jpg` both run off the bottom edge. In `tile.jpg` both are small and whole, in the same arrangement.
 
 ---
@@ -345,6 +345,7 @@ Plain files and no client-side framework. GitHub Pages runs Jekyll, which puts t
 | `assets/js/site.js` | Movement and memory (section 7) |
 | `404.html` | The landing block with other words. No script |
 | `tests/check.js` | Section 14, as a script |
+| `drawings/` | Makes the drawings in section 10. Not part of the site |
 
 | Part of the script | Job |
 | --- | --- |

@@ -10,6 +10,7 @@ The site at <https://linmason.github.io/>. Plain files, no installed packages: p
 | Styles | `assets/css/page.css` (front page), `assets/css/article.css` (articles) |
 | The HTML | `_layouts/site.html`, and its parts in `_includes/` |
 | Movement and filtering | `assets/js/site.js` |
+| The drawings in an article | `drawings/`, as below. Not part of the site |
 | The site's address | `_config.yml` |
 
 [DESIGN.md](DESIGN.md) says why things look and move the way they do. The [first commit](https://github.com/linmason/linmason.github.io/tree/c794bf642862e070a445e45fef760159975978ff) is the one-file prototype it all came from.
@@ -98,6 +99,22 @@ Then open <http://localhost:4000/>. While it runs, and with Node and Playwright 
 ```bash
 node tests/check.js
 ```
+
+## Drawings
+
+The drawings in "Chunked spatial navigation" are made by scripts, because they show screens of this site. If a filter name, the layout or the first projects change, start the site as above and make them again. This takes the screens:
+
+```bash
+node drawings/capture.js
+```
+
+This draws the pictures into the article's folder. Add names, such as `tile map-phone`, to draw only those:
+
+```bash
+node drawings/spatial-navigation.js
+```
+
+Look at the result before publishing. For another article, copy `spatial-navigation.js`: what it draws with is in `kit.js`, and the last part of the file says what goes where in each picture. A drawing made any other way is fine too.
 
 ## Publish
 
