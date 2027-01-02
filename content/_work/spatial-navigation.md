@@ -15,13 +15,13 @@ To achieve this, the site draws on the spatial intuition people already have. Pe
 
 ## Existing patterns, for spatial intuition
 
-For spatial navigation, the reference is Polestar. It tells a whole story in one scroll, with a short table of contents on the left. You can see every part, and where you are among them, so moving between them takes no guesswork. Here, the left column does the same for the whole site, and a dot marks your place.
+For spatial navigation, the reference is Polestar. It tells a whole story in one scroll, with a short table of contents on the left. You can see every part, and where you are among them, so moving between them takes no guesswork.
 
-Its menu slides down over the page as one full sheet. The movement shows the spatial relation between the two: you see where the sheet comes from, so you know where the page is, and how to get back to it. Here, a project slides in from the right in the same way, so you know where it sits, and opening it never feels like leaving.
+Its menu slides down over the page as one full sheet. The movement shows the spatial relation between the two: you see where the sheet comes from, so you know where the page is, and how to get back to it.
 
-For chunked scrolling, the reference is iOS Calendar. Held sideways, it sets the days side by side, and the scroll clicks into place on a day. Each click is one step, so you can feel how far you have gone without counting. Here, every project is one click, and it always lands in the same row.
+For chunked scrolling, the reference is iOS Calendar. Held sideways, it sets the days side by side, and the scroll clicks into place on a day. Each click is one step, so you can feel how far you have gone without counting.
 
-![Three references, each above what it became on this site: a long Polestar page, the Polestar menu, and iOS Calendar held sideways, with one day clicked into place](spatial-navigation/references.jpg "tall")
+![Three references: a long Polestar page, the Polestar menu sliding down over it, and iOS Calendar held sideways, with one day clicked into place](spatial-navigation/references.jpg "row")
 
 ## Spatial navigation, to move across the site
 
