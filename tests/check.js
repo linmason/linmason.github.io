@@ -391,7 +391,10 @@ async function content() {
       check(`${e.path} has one picture per line in its text`, await article.$$eval('#full .shot', els => els.every(el => el.querySelectorAll('img').length === 1)) &&
         await article.$$eval('#full .words img', els => !els.length));
       if (await article.locator('.drawn').count()) {           // drawings are shown whole, one or two rows high
-        const whole = () => [...document.querySelectorAll('.drawn img')].every(i => getComputedStyle(i).objectFit === 'contain');
+        const whole = () => [...document.querySelectorAll('.drawn img')].every(i => {
+          const { objectFit, backgroundColor } = getComputedStyle(i);
+          return objectFit === 'contain' && backgroundColor === 'rgb(213, 210, 202)';   // the ground reaches the edges
+        });
         check(`${e.path} drawings are shown whole on phones`, await article.evaluate(whole));
         check(`${e.path} drawings have a phone version`, await article.$$eval('.drawn img', els => Promise.all(els.map(i => { i.loading = 'eager'; return i.decode().then(() => i.currentSrc.endsWith('-phone.jpg')); }))
           .then(all => all.every(Boolean))));
