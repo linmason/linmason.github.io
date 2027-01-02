@@ -43,7 +43,7 @@ A portfolio for a software designer and engineer with a background in HCI resear
 
 ```
 Landing (#mason)   MASON LIN · two-sentence statement · Links · chevron down
-Work    (#work)    filters: All, Product, Research, Experiment           5 tiles
+Work    (#work)    filters: All, Product, Research, Experiment           6 tiles
 Notes   (#notes)   filters: Latest, Postcard, Fieldnote                  5 tiles
 Article (/work/name/ or /notes/name/)    one full page per tile, which slides in from the right
 ```
@@ -258,6 +258,7 @@ For articles that explain something a photo can't (set by Mason, in the article 
 - **Keep everything at its natural shape.** Things shown side by side have the same size and line up. Don't stretch or enlarge a drawing to fill the frame. Empty ground is fine (set by Mason).
 - **Other people's products are drawn, not copied:** a few flat blocks that show the one idea, with no screenshots or logos (set by Mason). Page `#F7F6F3`, pictures `#D5D2CA`, text lines `#A6A39C`, anything behind `#8F8C85`. What matters most is ink, `#14130F`.
 - **Flat:** no shadows, gradients, round corners or device frames. Arrows and outlines are ink, about 2px. An outline marks the one thing to compare.
+- **Real screens of Mason's own projects** can be the main picture, as in the article about OCEs. Show each screen whole, with the app's own header and tab bar (set by Mason). Black and white, with the names of people who use it covered (default).
 - **Labels**, only where needed: Urbanist 500, about 14px on desktop and never under 11px on phones. Ink for what it is, graphite for whose it is, as in "The sheet Polestar".
 - **Screens** are real captures of this site, at 1440 × 860 and 402 × 717, showing the placeholder projects. If a filter name or the layout changes, make them again with the scripts in `drawings/` ([README.md](README.md) says how).
 - **A window and a phone together:** the phone stands in front, at the lower right, with a gap of ground around it so the two don't merge (set by Mason). The ground is darker there, `#8F8C85`. In `wide.jpg` both run off the bottom edge. In `tile.jpg` both are small and whole, in the same arrangement.
@@ -271,6 +272,7 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 ### What isn't real yet
 
 - **Chunked spatial navigation is real.** It is the first real article, with Mason's words and design (set by Mason). The projects, text and pictures seen inside its screens are placeholders, and it says so. Its last link goes to `portfolio-template`, and stays that way (set by Mason).
+- **OCEs for relationship development is real.** It is the first research article. The people it names, and the screens it shows, are cleared (set by Mason).
 - **Every other project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real (set by Mason).
 - **All the other pictures are stand-ins made by Claude.**
 
@@ -312,7 +314,7 @@ Mason shaped the first project article, [Chunked spatial navigation](content/_wo
 - It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default). Research is the exception: say what the team did, as in "we conducted a study", not "one study compared" (set by Mason).
 - Say what the design is meant to do, "to help people…", unless Mason has evidence that it does (default).
 - The first one has about 850 words and 7 pictures (default).
-- The small facts are what it is, and can add when (default). The first one says only "UX design" (set by Mason).
+- The small facts are what it is, and can add when (default). The first one says only "UX design", and the one about OCEs names its fields: "Social computing", "Context-aware computing" and "HCI research" (set by Mason).
 
 If it comes from a slide deck, turn the slides into paragraphs, and take old screens again. Decks can show names and claims that aren't public.
 

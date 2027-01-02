@@ -1,7 +1,7 @@
 ---
 title: "Project two — what it is"
 kind: Experiment
-order: 2
+order: 3
 facts: [First fact, Second fact]
 description: "Placeholder text. The first sentence says what this is, and the second says what my part in it was."
 alt: "A lowercase letter a modelled as a stepped contour relief"

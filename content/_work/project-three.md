@@ -1,7 +1,7 @@
 ---
 title: "Project three — what it is, in brief"
 kind: Research
-order: 3
+order: 4
 facts: [First fact, Second fact, Third fact]
 description: "Placeholder text. The first sentence says what this is, and the second says what my part in it was."
 alt: "A small rangefinder-style camera on a white background"

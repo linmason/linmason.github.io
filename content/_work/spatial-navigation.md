@@ -1,7 +1,7 @@
 ---
 title: "Chunked spatial navigation"
 kind: Experiment
-order: 0
+order: 1
 facts: [UX design]
 description: "The design of this site: one scroll that is easy to orient in, chunked into clear steps that build a spatial map."
 alt: "The site at Work in a desktop window, with the same page on a phone in front of it"

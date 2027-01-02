@@ -1,11 +1,12 @@
 // Takes the screens of this site that the drawings use, into drawings/screens/ (not kept in the repository).
 // Start the site first, then: node drawings/capture.js [address]
-// The article about this site is left out of the screens, so they don't show themselves.
+// The real projects are left out of the screens: the article about this site, so they don't show themselves, and the
+// others, so they keep showing placeholders, as that article says. Add each new one here.
 
 const path = require('path');
 const { chromium } = require('playwright');
 const base = (process.argv[2] || 'http://localhost:4000/').replace(/\/?$/, '/');
-const leftOut = /<a class="item" href="[^"]*\/spatial-navigation\/"[\s\S]*?<\/a>/;
+const leftOut = /<a class="item" href="[^"]*\/(?:spatial-navigation|oces-for-relationship-development)\/"[\s\S]*?<\/a>/g;
 
 (async () => {
   const browser = await chromium.launch();

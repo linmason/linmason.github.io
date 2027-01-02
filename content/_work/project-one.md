@@ -1,7 +1,7 @@
 ---
 title: "Project one — what it is, in a few words"
 kind: Product
-order: 1
+order: 2
 facts: [First fact, Second fact, Third fact]
 description: "Placeholder text. The first sentence says what this is, and the second says what my part in it was."
 alt: "A phone on a grey surface showing a monthly balance and a list of shared expenses"

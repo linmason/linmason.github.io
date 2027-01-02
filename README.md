@@ -102,7 +102,7 @@ node tests/check.js
 
 ## Drawings
 
-The drawings in "Chunked spatial navigation" are made by scripts, because they show screens of this site. If a filter name, the layout or the first projects change, start the site as above and make them again. This takes the screens:
+The drawings in "Chunked spatial navigation" are made by scripts, because they show screens of this site. If a filter name, the layout or the first placeholder projects change, start the site as above and make them again. This takes the screens:
 
 ```bash
 node drawings/capture.js
@@ -114,7 +114,7 @@ This draws the pictures into the article's folder. Add names, such as `tile map-
 node drawings/spatial-navigation.js
 ```
 
-Look at the result before publishing. For another article, copy `spatial-navigation.js`: what it draws with is in `kit.js`, and the last part of the file says what goes where in each picture. A drawing made any other way is fine too.
+Look at the result before publishing. The drawings in "OCEs for relationship development" need no screens: run `node drawings/oces-for-relationship-development.js` on its own. For another article, copy `spatial-navigation.js`: what it draws with is in `kit.js`, and the last part of the file says what goes where in each picture. A drawing made any other way is fine too.
 
 ## Publish
 
