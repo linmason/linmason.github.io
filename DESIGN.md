@@ -312,7 +312,7 @@ Mason shaped the first project article, [Chunked spatial navigation](content/_wo
 - It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default).
 - Say what the design is meant to do, "to help people…", unless Mason has evidence that it does (default).
 - The first one has about 850 words and 7 pictures (default).
-- The small facts are what it is, and can add when (default). The first one says only "UX Design" (set by Mason).
+- The small facts are what it is, and can add when (default). The first one says only "UX design" (set by Mason).
 
 If it comes from a slide deck, turn the slides into paragraphs, and take old screens again. Decks can show names and claims that aren't public.
 
