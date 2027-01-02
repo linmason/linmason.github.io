@@ -75,7 +75,7 @@ const clickPhone = block(0, 0, 104, 186, paper) + block(0, 46, 104, 140, text) +
 const steps = [['The click: one project', 'between', 'next'], ['The fade: one section', 'end-of-work', 'start-of-notes']];
 const swipe = ['work', 'swipe', 'next'];
 
-draw('_work/spatial-navigation', {
+draw('content/_work/spatial-navigation', {
   tile: [560, 420, () => desktop('work', 92, 104, 344) + phone('work', 368.4, 139.6, 98.3, 6.8), behind],
   wide: [752, 320, () => desktop('work', 70, 46, 560) + phone('work', 520, 104, 160, 11), behind],
 

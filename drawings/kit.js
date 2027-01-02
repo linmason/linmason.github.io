@@ -1,5 +1,5 @@
 // What every drawing is made of. DESIGN.md, section 10, says why it looks like this.
-// Each article with drawings has its own file beside this one, such as spatial-navigation.js.
+// Each article with drawings has its own file beside this one.
 
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -31,7 +31,7 @@ const phone = (name, x, y, w, gap = 0) =>                           // gap: grou
 const block = (x, y, w, h, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"/>`;
 const line = (d, width = 2, color = ink, more = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${more}/>`;
 
-// Draws the pictures into an article's folder. Each is [width, height, () => what's on it, ground].
+// Draws the pictures into a folder, written from the top of the repository. Each is [width, height, () => what's on it, ground].
 // Names ending in -phone are saved at three times their size, the others at twice.
 async function draw(folder, pictures) {
   const only = process.argv.slice(2), browser = await chromium.launch();
@@ -42,8 +42,8 @@ async function draw(folder, pictures) {
         body{margin:0;background:${color};overflow:hidden;-webkit-font-smoothing:antialiased}</style>${contents()}`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(150);
-      await page.screenshot({ path: path.resolve(__dirname, '../content', folder, `${name}.jpg`), type: 'jpeg', quality: 88 });
-      console.log(`content/${folder}/${name}.jpg`);
+      await page.screenshot({ path: path.resolve(__dirname, '..', folder, `${name}.jpg`), type: 'jpeg', quality: 88 });
+      console.log(`${folder}/${name}.jpg`);
     }));
   } finally { await browser.close(); }
 }
