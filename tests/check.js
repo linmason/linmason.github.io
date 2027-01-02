@@ -396,7 +396,7 @@ async function content() {
           return objectFit === 'contain' && backgroundColor === 'rgb(213, 210, 202)';   // the ground reaches the edges
         });
         check(`${e.path} drawings are shown whole on phones`, await article.evaluate(whole));
-        check(`${e.path} drawings have a phone version`, await article.$$eval('.drawn img', els => Promise.all(els.map(i => { i.loading = 'eager'; return i.decode().then(() => i.currentSrc.endsWith('-phone.jpg')); }))
+        check(`${e.path} drawings have a phone version`, await article.$$eval('.drawn img', els => Promise.all(els.map(i => { i.loading = 'eager'; return i.decode().then(() => i.currentSrc.endsWith('-phone.jpg'), () => false); }))
           .then(all => all.every(Boolean))));
         const wide = await visit(new URL(e.path, base).href.slice(base.length), desktop);
         check(`${e.path} drawings are shown whole on desktop`, await wide.evaluate(whole));

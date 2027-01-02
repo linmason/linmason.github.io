@@ -58,8 +58,10 @@ What it involves:
    | File | Size | Used for |
    | --- | --- | --- |
    | `tile.jpg` | 1120 × 840 | The tile, and the top of the article on phones |
-   | `wide.jpg` | 1504 × 640 | The top of the article on desktop, and link previews. Keep the subject in the middle band |
+   | `wide.jpg` | 1504 × 640 | The top of the article on desktop, and link previews |
    | Any other name | 1504 × 841 | Pictures in the text, as many as you like, each on its own line |
+
+   These are cropped to fit each screen. To be safe everywhere, keep the subject inside the middle 800 × 560 of `tile.jpg`, the middle 490 of the height of `wide.jpg`, and the middle 800 × 490 of the others.
 
    **Drawings and screens** would lose their meaning if they were cropped, so they can be shown whole. Add `"row"` or `"tall"` after the file name, and make a second version for phones, with the same name and `-phone` at the end:
 
@@ -75,7 +77,7 @@ What it involves:
 
    Black and white, JPG at about 80% quality. **Remove the photo's metadata when exporting**, because phone photos carry the place they were taken, and this repository is public.
 
-3. **Check** it, as below, then push.
+3. **Check** it, as below, and look at the tile and the article at desktop and phone size. Then publish it, as below.
 
 Links to other pages on the site are written from the start: `[a note](/notes/my-note/)`.
 
@@ -99,4 +101,10 @@ node tests/check.js
 
 ## Publish
 
-GitHub Pages publishes `main`. It's switched on once, in the repository's **Settings → Pages**: source **Deploy from a branch**, branch **main**, folder **/ (root)**. After that, every push to `main` is live within a few minutes. To undo a change, revert its commit.
+GitHub Pages publishes `main`. It's switched on once, in the repository's **Settings → Pages**: source **Deploy from a branch**, branch **main**, folder **/ (root)**. After that, every push to `main` is live within a few minutes, so work on a branch until a change is ready. Once it's live, run the same checks on the real site:
+
+```bash
+node tests/check.js https://linmason.github.io/
+```
+
+To undo a change, revert its commit.

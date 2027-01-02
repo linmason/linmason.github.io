@@ -246,9 +246,21 @@ If the pull-past-the-end jitter ever returns, the fallback is `overscroll-behavi
 | Any other name | 1504 × 841 | Pictures in the text, all sizes. The prototype had one per article; the site allows any number |
 
 - Pictures are cropped to fit. Tiles are about 2:1 on desktop and nearly square on phones. The wide picture shows at about 3:1, so keep the subject in the middle band. An entry can set a focal point (`focus`) for its tile.
-- **Drawings and screens** (set by Mason, for the article about this site): shown whole, never cropped, on a plain gray ground (`#D5D2CA`). Small labels in Urbanist are fine inside them, and the section dots keep their color, because they are part of the screens. Everything else stays black and white. Phones get their own version with the same parts rearranged, so nothing gets too small to read. [README.md](README.md) has the sizes.
 - **Glyphs:** four strokes, 1.25px, in ink: arrow right (open), arrow left (back), chevron down (next), cross (close). There is no icon set.
 - **Favicon:** the red dot, hollow, as it looks beside a section you're not in (set by Mason). Not solid: on a light background, a solid red circle looks like the Japanese flag, and Safari adds a light background to dark icons in dark mode. In tabs it is transparent. The iPhone home screen icon has the paper color behind it, because iPhones turn transparent areas black. **Sharing picture** (`assets/social.png`): a screenshot of the landing block at 1200 × 630, taken at double size. Take a new one if the statement changes (default).
+
+### Drawings and screens
+
+For articles that explain something a photo can't (set by Mason, in the article about this site). [README.md](README.md) has the sizes and how to add one.
+
+- **Shown whole**, never cropped, on a plain gray ground (`#D5D2CA`). Everything is black, white and gray. In screens of this site, the section dots keep their color.
+- **Two versions.** Phones get the same parts rearranged, so nothing gets too small to read.
+- **Keep everything at its natural shape.** Things shown side by side have the same size and line up. Don't stretch or enlarge a drawing to fill the frame. Empty ground is fine (set by Mason).
+- **Other people's products are drawn, not copied:** a few flat blocks that show the one idea, with no screenshots or logos (set by Mason). Page `#F7F6F3`, pictures `#D5D2CA`, text lines `#A6A39C`, anything behind `#8F8C85`. What matters most is ink, `#14130F`.
+- **Flat:** no shadows, gradients, round corners or device frames. Arrows and outlines are ink, about 2px. An outline marks the one thing to compare.
+- **Labels**, only where needed: Urbanist 500, about 14px on desktop and never under 11px on phones. Ink for what it is, graphite for whose it is, as in "The sheet Polestar".
+- **Screens** are real captures of this site, at 1440 × 860 and 402 × 717, showing the placeholder projects. If a filter name or the layout changes, take them again.
+- **A window and a phone together:** the phone stands in front, at the lower right, with a gap of ground around it so the two don't merge (set by Mason). The ground is darker there, `#8F8C85`. In `wide.jpg` both run off the bottom edge. In `tile.jpg` both are small and whole, in the same arrangement.
 
 ---
 
@@ -266,9 +278,41 @@ Stand-in claims never go into the repository, because its history is public too.
 
 ### Writing
 
-- Titles: the name, then what it is.
+- Titles: the name, then what it is. A short name that says enough can stand alone, such as "Chunked spatial navigation".
 - Descriptions: what it is, then your part in it.
 - Filters: one or two words, four at most, so they fit one line on a phone.
+- The words are Mason's. Fix typos and join sentences, and tell him about any reason or link you added, so he can check that it's what he thinks.
+
+### Articles
+
+Mason shaped the first project article, [Chunked spatial navigation](content/_work/spatial-navigation.md), edit by edit. It is the pattern for the next ones. Leave out a part if the project has nothing for it. Everything here is set by Mason unless it says default.
+
+**What it argues**
+
+- **One goal.** Everything in the article supports it. Something that serves a second goal comes out, and can become its own article.
+- **Every detail leads to the goal.** Say what it is, then what it makes possible for the person using it. A list of features isn't enough.
+- **Say a thing once.** If two paragraphs explain the same thing, keep the better one.
+
+**The order**
+
+1. **The goal:** why it matters, and what it lets people do.
+2. **The thesis,** right after it, in the same section: "To achieve this, …". One short paragraph that names the few ideas that answer the goal. It reads as part of the story, not as a list.
+3. **Existing patterns:** the work it learns from, and why each one helps with this goal. Only what they do, not how it was used here.
+4. **One section for each idea,** in the order and the words of the thesis.
+5. **Other sizes or devices** last.
+
+**How it reads**
+
+- **For** HCI practitioners, engineers, managers and designers. A few HCI terms, such as scaffold, chunk, mental model or spatial map, are welcome where the sentence around them explains them.
+- **Section titles say what the section is about,** in the thesis's words, often with its purpose: "Chunked scrolling, to build the spatial map". Not "Goal" or "Existing work". About 45 characters at most, to fit one line on a phone (default).
+- **Inside a section,** a detail opens with a few bold words, as in "**One scroll.** Everyone already knows…". Smaller headings would look the same as section titles (default).
+- **Text first, then its picture.** All the text about a picture goes above it.
+- It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default).
+- Say what the design is meant to do, "to help people…", unless Mason has evidence that it does (default).
+- The first one has about 850 words and 7 pictures (default).
+- The small facts are what it is and when, such as "Design showcase" and "December 2026" (default).
+
+If it comes from a slide deck, turn the slides into paragraphs, and take old screens again. Decks can show names and claims that aren't public.
 
 ---
 
@@ -369,6 +413,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 | The keyboard outline runs over the top of the next tile, because each tile includes the 32px gap below it | Mason chose to leave it |
 | Desktop windows shorter than 560px can still jitter when pulled past the end | Accepted, so the last Notes filters stay reachable |
 | On phones 375px wide or less, tiles with long text run past three rows, so swiping back up can stop at the tile's end instead of its start | Harmless so far, and it keeps the last line readable. Check with real text |
+| On a Mac in dark mode, the page's edge shows through Safari's bar while scrolling | Accepted. A fix was built, and Mason chose not to keep it |
 | The solid area above the bar can only be confirmed in Safari itself | Mason to check the list and an article, on a Mac and on iPhone 16 Pro |
 | Never tested on a real Android phone | To do |
 
@@ -377,6 +422,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 1. With a mouse or trackpad, should the landing block lock into place as firmly as it does by touch?
 2. Should the phone bar keep a full quarter of the screen?
 3. Do the pictures stay black and white once they show other real work? In the article about this site they do, apart from the dots.
+4. What are a Postcard and a Fieldnote, and how long is each? The pattern in section 11 comes from a project article, so ask before using it for a note.
 
 ---
 
@@ -395,3 +441,4 @@ Don't bring these back.
 | Back at top left with Menu beside it on phone articles | Article title at top left, Back at top right |
 | The section name in the bar on phone articles | The article's title |
 | The first mockup's top bar, tabs, boxed tags, pill buttons and extra lines | One line, and a left column |
+| In the article about this site: a second goal about the grid, Maru Coffee as a reference, a "Here" screen beside each reference, and the part about the dots | One goal, and references on their own |
