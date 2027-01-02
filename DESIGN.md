@@ -270,7 +270,7 @@ Everything written is in `content/`, apart from the layout. [README.md](README.m
 
 ### What isn't real yet
 
-- **Chunked spatial navigation is real.** It is the first real article, with Mason's words and design (set by Mason). The projects, text and pictures seen inside its screens are placeholders, and it says so.
+- **Chunked spatial navigation is real.** It is the first real article, with Mason's words and design (set by Mason). The projects, text and pictures seen inside its screens are placeholders, and it says so. Its last link goes to `portfolio-template`, and stays that way (set by Mason).
 - **Every other project and note is a placeholder**: titles, facts, descriptions, dates and articles (chosen by Mason, because the repository is public). The filters are real (set by Mason).
 - **All the other pictures are stand-ins made by Claude.**
 
@@ -312,7 +312,7 @@ Mason shaped the first project article, [Chunked spatial navigation](content/_wo
 - It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default).
 - Say what the design is meant to do, "to help people…", unless Mason has evidence that it does (default).
 - The first one has about 850 words and 7 pictures (default).
-- The small facts are what it is and when, such as "Design showcase" and "December 2026" (default).
+- The small facts are what it is, and can add when (default). The first one says only "UX Design" (set by Mason).
 
 If it comes from a slide deck, turn the slides into paragraphs, and take old screens again. Decks can show names and claims that aren't public.
 
