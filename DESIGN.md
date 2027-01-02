@@ -309,7 +309,7 @@ Mason shaped the first project article, [Chunked spatial navigation](content/_wo
 - **Section titles say what the section is about,** in the thesis's words, often with its purpose: "Chunked scrolling, to build the spatial map". Not "Goal" or "Existing work". About 45 characters at most, to fit one line on a phone (default).
 - **Inside a section,** a detail opens with a few bold words, as in "**One scroll.** Everyone already knows…". Smaller headings would look the same as section titles (default).
 - **Text first, then its picture.** All the text about a picture goes above it.
-- It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default).
+- It talks about "the site" or the project, and "readers", "people" or "you". Not "we" or "I" (default). Research is the exception: say what the team did, as in "we conducted a study", not "one study compared" (set by Mason).
 - Say what the design is meant to do, "to help people…", unless Mason has evidence that it does (default).
 - The first one has about 850 words and 7 pictures (default).
 - The small facts are what it is, and can add when (default). The first one says only "UX design" (set by Mason).
