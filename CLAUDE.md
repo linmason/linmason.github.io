@@ -16,8 +16,8 @@ Working with Mason:
 
 Adding or editing a page:
 
-- Read "Articles" in section 11 of DESIGN.md first, and "Drawings and screens" in section 10 if it needs any. `content/_work/spatial-navigation.md` is the example to follow.
-- Before writing, make sure you know the filter, the small facts, and Mason's own part in the work.
+- Read section 11 of DESIGN.md first, "Articles" for a project or "Notes" for a note, and "Drawings and screens" in section 10 if it needs any. `content/_work/spatial-navigation.md` is the example to follow for a project.
+- Before writing, make sure you know the filter and the small facts, and for a project, Mason's own part in the work.
 - Change files in `content/` only. If a page seems to need new layout or styles, ask first.
 - Use Mason's words. Fix typos, but don't add claims, numbers, dates or technologies he didn't give. If a field is missing, ask.
 - Make `tile.jpg` and `wide.jpg` from the pictures you're given, at the sizes in README.md, in black and white. Strip all metadata. Look at each crop before using it, and set `focus` if the subject is off center on the tile.

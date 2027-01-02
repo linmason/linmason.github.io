@@ -285,6 +285,8 @@ Stand-in claims never go into the repository, because its history is public too.
 
 ### Articles
 
+This is for projects, under Work. Notes have their own part below.
+
 Mason shaped the first project article, [Chunked spatial navigation](content/_work/spatial-navigation.md), edit by edit. It is the pattern for the next ones. Leave out a part if the project has nothing for it. Everything here is set by Mason unless it says default.
 
 **What it argues**
@@ -313,6 +315,21 @@ Mason shaped the first project article, [Chunked spatial navigation](content/_wo
 - The small facts are what it is and when, such as "Design showcase" and "December 2026" (default).
 
 If it comes from a slide deck, turn the slides into paragraphs, and take old screens again. Decks can show names and claims that aren't public.
+
+### Notes
+
+There are two kinds (set by Mason):
+
+- **Postcard:** a journal-like article, with images and reflection.
+- **Fieldnote:** reflection and thoughts on different ideas and experiences.
+
+How to write them (default, until Mason has shaped the first ones):
+
+- They are personal, so "I" is right, and they don't need a goal, a thesis or sections. Keep the order and the voice of what Mason wrote.
+- The reflection is his. Fix typos, but don't add feelings, lessons or conclusions.
+- In a Postcard, the images carry as much as the words. Put each one beside the moment it belongs to, with the text about it first.
+- A Fieldnote is mostly words. It still needs a picture for its tile and the top of the page, so ask for one.
+- Before publishing, ask about people who can be recognized in a photo, and about places he'd rather not name.
 
 ---
 
@@ -421,8 +438,7 @@ Measured from the prototype in Chrome's engine, with no visible scrollbar. The s
 
 1. With a mouse or trackpad, should the landing block lock into place as firmly as it does by touch?
 2. Should the phone bar keep a full quarter of the screen?
-3. Do the pictures stay black and white once they show other real work? In the article about this site they do, apart from the dots.
-4. What are a Postcard and a Fieldnote, and how long is each? The pattern in section 11 comes from a project article, so ask before using it for a note.
+3. Do the pictures stay black and white once they show other real work, and in Postcards? In the article about this site they do, apart from the dots.
 
 ---
 
