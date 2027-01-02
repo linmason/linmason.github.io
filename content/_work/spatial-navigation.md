@@ -41,10 +41,6 @@ To make moving across the content intuitive, the site behaves like one physical 
 
 ![The tabs of the first mockup, with an arrow to the headings that run down the side of the site now](spatial-navigation/tabs.jpg "row")
 
-A hollow dot is a signifier. It invites a press, and the page scrolls to that part. The dots are the only color on the page, so they are easy to find.
-
-![Three moments of one scroll. The filled dot moves from MASON LIN to Work once Work has stopped in row two](spatial-navigation/docking.jpg "row")
-
 ## Chunked scrolling, to build the spatial map
 
 Like the headings, chunking makes moving across the site intuitive, this time through the scroll itself. One long scroll has no steps of its own, so the site adds them at two sizes, the project and the section.
